@@ -12,7 +12,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/netresearch/ofelia/core/persist"
+	"github.com/lufox-digital/ofelia/core/persist"
 )
 
 type nonrecordWorkloadJob struct{ *durableJob }

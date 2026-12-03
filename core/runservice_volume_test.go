@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // TestRunServiceJob_BuildService_Volume verifies that Volume strings on

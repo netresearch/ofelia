@@ -12,7 +12,7 @@ import (
 	"github.com/stretchr/testify/require"
 	ini "gopkg.in/ini.v1"
 
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // --- saveConfig edge cases ---

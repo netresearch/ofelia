@@ -10,7 +10,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // --- animate ---

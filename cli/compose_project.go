@@ -13,9 +13,9 @@ import (
 
 	ini "gopkg.in/ini.v1"
 
-	"github.com/netresearch/ofelia/core"
-	"github.com/netresearch/ofelia/core/composeproject"
-	"github.com/netresearch/ofelia/middlewares"
+	"github.com/lufox-digital/ofelia/core"
+	"github.com/lufox-digital/ofelia/core/composeproject"
+	"github.com/lufox-digital/ofelia/middlewares"
 )
 
 // composeProjectSection is the INI section prefix that registers a Compose

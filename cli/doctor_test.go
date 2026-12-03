@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // TestDoctorCommand_JSONOutput_Valid tests JSON output for valid configuration

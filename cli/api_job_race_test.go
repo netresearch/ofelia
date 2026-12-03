@@ -12,9 +12,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/netresearch/ofelia/core"
-	"github.com/netresearch/ofelia/core/persist"
-	"github.com/netresearch/ofelia/middlewares"
+	"github.com/lufox-digital/ofelia/core"
+	"github.com/lufox-digital/ofelia/core/persist"
+	"github.com/lufox-digital/ofelia/middlewares"
 )
 
 // The web server builds jobs on its request goroutines while a reload

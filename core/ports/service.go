@@ -7,7 +7,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // SwarmService provides operations for managing Docker Swarm services.

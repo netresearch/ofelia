@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // Non-Unix hosts enforce private directory access through their native ACLs.

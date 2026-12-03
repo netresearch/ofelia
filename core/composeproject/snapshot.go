@@ -13,7 +13,7 @@ import (
 
 	"github.com/compose-spec/compose-go/v2/types"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 const secretResourcePrefix = "secrets/"

@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // mockRunJob implements Job and records Run() calls.

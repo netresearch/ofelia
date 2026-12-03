@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/core"
-	"github.com/netresearch/ofelia/core/adapters/mock"
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core"
+	"github.com/lufox-digital/ofelia/core/adapters/mock"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 func TestSDKDockerProviderImplementsInterface(t *testing.T) {

@@ -13,7 +13,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // TestExecServiceAdapter_Create_NilConfig pins the contract that Create

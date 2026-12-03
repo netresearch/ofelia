@@ -8,7 +8,7 @@ import (
 	"io"
 	"testing"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // TestExecJob_Run_Privileged verifies that ExecJob.Privileged is passed

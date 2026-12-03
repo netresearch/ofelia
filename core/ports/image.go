@@ -7,7 +7,7 @@ import (
 	"context"
 	"io"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // ImageService provides operations for managing Docker images.

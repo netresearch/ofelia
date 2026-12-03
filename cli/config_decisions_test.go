@@ -9,8 +9,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/netresearch/ofelia/core"
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/core"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // A # or ; inside an INI value is part of the value; only one after a space

@@ -15,8 +15,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/netresearch/ofelia/core/persist"
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/core/persist"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 const durableSchedule = "0 2 * * *" // daily at 02:00 in the local zone

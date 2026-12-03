@@ -17,8 +17,8 @@ import (
 
 	cron "github.com/netresearch/go-cron"
 
-	"github.com/netresearch/ofelia/core"
-	"github.com/netresearch/ofelia/core/persist"
+	"github.com/lufox-digital/ofelia/core"
+	"github.com/lufox-digital/ofelia/core/persist"
 )
 
 // Server is the HTTP front end of a running scheduler: the JSON API under

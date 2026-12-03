@@ -6,7 +6,7 @@ package ports
 import (
 	"context"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // SystemService provides operations for Docker system information.

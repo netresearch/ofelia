@@ -16,7 +16,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/netresearch/ofelia/core"
+	"github.com/lufox-digital/ofelia/core"
 )
 
 func TestNewWebhook_WithConfig(t *testing.T) {

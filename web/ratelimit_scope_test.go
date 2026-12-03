@@ -8,8 +8,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/netresearch/ofelia/core"
-	webpkg "github.com/netresearch/ofelia/web"
+	"github.com/lufox-digital/ofelia/core"
+	webpkg "github.com/lufox-digital/ofelia/web"
 )
 
 // TestRateLimiterScope pins what the per-IP rate limiter covers: every

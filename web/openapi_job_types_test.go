@@ -13,7 +13,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/netresearch/ofelia/core/persist"
+	"github.com/lufox-digital/ofelia/core/persist"
 )
 
 // The published OpenAPI description of a job-create request and the switch

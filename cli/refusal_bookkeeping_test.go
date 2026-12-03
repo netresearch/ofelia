@@ -9,8 +9,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/netresearch/ofelia/core"
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/core"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // A job refused at boot is reported until a reload removes its section.

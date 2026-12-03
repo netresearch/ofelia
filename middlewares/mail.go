@@ -19,7 +19,7 @@ import (
 	"github.com/armon/circbuf"
 	mail "github.com/go-mail/mail/v2"
 
-	"github.com/netresearch/ofelia/core"
+	"github.com/lufox-digital/ofelia/core"
 )
 
 // SMTPTLSPolicy controls the STARTTLS posture of the outbound SMTP dialer.

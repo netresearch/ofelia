@@ -3,7 +3,7 @@
 
 package core
 
-import "github.com/netresearch/ofelia/core/persist"
+import "github.com/lufox-digital/ofelia/core/persist"
 
 // busyState is what can keep a job's schedule entry from starting a run. The
 // admission checks differ in which parts they count, so each one names its

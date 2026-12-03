@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/core"
-	"github.com/netresearch/ofelia/core/domain"
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/core"
+	"github.com/lufox-digital/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // hangingDoctorProvider implements core.DockerProvider where Ping and

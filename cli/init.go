@@ -18,7 +18,7 @@ import (
 	"golang.org/x/crypto/bcrypt"
 	"gopkg.in/ini.v1"
 
-	"github.com/netresearch/ofelia/core"
+	"github.com/lufox-digital/ofelia/core"
 )
 
 // InitCommand creates an interactive wizard for generating Ofelia configuration

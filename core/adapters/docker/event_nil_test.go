@@ -8,7 +8,7 @@ import (
 
 	"github.com/moby/moby/api/types/events"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // Regression test for #632. convertFromSDKEvent dereferenced its

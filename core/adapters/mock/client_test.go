@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/core/adapters/mock"
-	"github.com/netresearch/ofelia/core/domain"
-	"github.com/netresearch/ofelia/core/ports"
+	"github.com/lufox-digital/ofelia/core/adapters/mock"
+	"github.com/lufox-digital/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/ports"
 )
 
 // TestMockDockerClientImplementsInterface verifies the mock client implements the interface.

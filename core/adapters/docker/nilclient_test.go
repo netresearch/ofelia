@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/core/domain"
-	"github.com/netresearch/ofelia/core/ports"
+	"github.com/lufox-digital/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/ports"
 )
 
 // Defense-in-depth regression tests for #623. Every public method on every

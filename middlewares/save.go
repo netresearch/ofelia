@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/netresearch/ofelia/core"
+	"github.com/lufox-digital/ofelia/core"
 )
 
 // ErrFileModeRange is returned when a configured save-mode/save-folder-mode

@@ -13,7 +13,7 @@ import (
 
 	ini "gopkg.in/ini.v1"
 
-	"github.com/netresearch/ofelia/middlewares"
+	"github.com/lufox-digital/ofelia/middlewares"
 )
 
 const webhookSection = "webhook"

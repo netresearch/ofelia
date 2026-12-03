@@ -17,7 +17,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/netresearch/ofelia/core"
+	"github.com/lufox-digital/ofelia/core"
 )
 
 // The authorization boundary is one prefix rule plus an allowlist in

@@ -6,7 +6,7 @@ package core
 import (
 	"time"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // Test helper functions and mock implementations for job testing

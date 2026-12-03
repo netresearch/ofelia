@@ -12,8 +12,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/netresearch/ofelia/middlewares"
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/middlewares"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // webhookGlobalConfigMapstructureTags collects every mapstructure tag declared on

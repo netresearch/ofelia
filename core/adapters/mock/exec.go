@@ -8,7 +8,7 @@ import (
 	"io"
 	"sync"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // ExecService is a mock implementation of ports.ExecService.

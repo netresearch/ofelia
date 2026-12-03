@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/netresearch/ofelia/core"
+	"github.com/lufox-digital/ofelia/core"
 )
 
 // NotificationDedup provides deduplication of error notifications.

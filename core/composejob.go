@@ -17,9 +17,9 @@ import (
 
 	"github.com/gobs/args"
 
-	"github.com/netresearch/ofelia/config"
-	dockeradapter "github.com/netresearch/ofelia/core/adapters/docker"
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/config"
+	dockeradapter "github.com/lufox-digital/ofelia/core/adapters/docker"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // ComposeExecutionLabel is the container label a `compose run` job sets to

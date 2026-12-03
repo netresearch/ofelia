@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/netresearch/ofelia/middlewares"
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/middlewares"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // TestJobWebhookConfig_EmbeddedInExecJobConfig verifies JobWebhookConfig is embedded

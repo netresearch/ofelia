@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // SwarmService is a mock implementation of ports.SwarmService.

@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // TestConfigShowCommand_Execute tests the config show command

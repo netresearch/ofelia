@@ -1,4 +1,4 @@
-module github.com/netresearch/ofelia
+module github.com/lufox-digital/ofelia
 
 go 1.27
 

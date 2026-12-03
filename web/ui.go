@@ -14,7 +14,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/netresearch/ofelia/static"
+	"github.com/lufox-digital/ofelia/static"
 )
 
 // parseUITemplates parses the page templates from fsys, whose root must

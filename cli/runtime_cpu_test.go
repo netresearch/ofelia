@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/core"
+	"github.com/lufox-digital/ofelia/core"
 )
 
 func TestStartLogsRuntimeCPU(t *testing.T) {

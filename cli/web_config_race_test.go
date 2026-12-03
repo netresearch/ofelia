@@ -11,10 +11,10 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/netresearch/ofelia/core"
-	"github.com/netresearch/ofelia/core/domain"
-	"github.com/netresearch/ofelia/test"
-	"github.com/netresearch/ofelia/web"
+	"github.com/lufox-digital/ofelia/core"
+	"github.com/lufox-digital/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/test"
+	"github.com/lufox-digital/ofelia/web"
 )
 
 // GET /api/jobs, /api/config and /api/dashboard read the configuration's

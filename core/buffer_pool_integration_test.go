@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/test/testutil"
+	"github.com/lufox-digital/ofelia/test/testutil"
 )
 
 // TestEnhancedBufferPoolIntegration verifies the enhanced buffer pool is properly integrated

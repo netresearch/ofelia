@@ -14,7 +14,7 @@ import (
 
 	"github.com/netresearch/go-cron"
 
-	"github.com/netresearch/ofelia/core/persist"
+	"github.com/lufox-digital/ofelia/core/persist"
 )
 
 // ErrJobBusy is returned by RunJob when the manual run would not start, and

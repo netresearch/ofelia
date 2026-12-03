@@ -13,7 +13,7 @@ import (
 
 	"github.com/jessevdk/go-flags"
 
-	"github.com/netresearch/ofelia/cli"
+	"github.com/lufox-digital/ofelia/cli"
 )
 
 var (

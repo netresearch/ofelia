@@ -12,9 +12,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/netresearch/ofelia/core"
-	"github.com/netresearch/ofelia/core/persist"
-	webpkg "github.com/netresearch/ofelia/web"
+	"github.com/lufox-digital/ofelia/core"
+	"github.com/lufox-digital/ofelia/core/persist"
+	webpkg "github.com/lufox-digital/ofelia/web"
 )
 
 // A state-file job that a restart refused to restore is not in the scheduler.

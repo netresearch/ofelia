@@ -8,8 +8,8 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/netresearch/ofelia/core/domain"
-	"github.com/netresearch/ofelia/core/ports"
+	"github.com/lufox-digital/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/ports"
 )
 
 // The system, image and network adapters translate between the domain types

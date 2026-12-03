@@ -11,7 +11,7 @@ import (
 	"github.com/moby/moby/api/types/swarm"
 	"github.com/stretchr/testify/assert"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // ---------------------------------------------------------------------------

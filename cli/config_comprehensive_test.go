@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/core"
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/core"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // TestMergeJobs tests the mergeJobs function

@@ -9,8 +9,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/netresearch/ofelia/config"
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/config"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // A compose job without a file key runs with compose.yml, so validation does

@@ -14,7 +14,7 @@ import (
 	"github.com/moby/moby/api/types/swarm"
 	"github.com/stretchr/testify/assert"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // Regression tests for #622 / #632. PR #626 nil-guarded the *To*Swarm/*Mount

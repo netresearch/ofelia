@@ -17,10 +17,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/netresearch/ofelia/core"
-	"github.com/netresearch/ofelia/core/persist"
-	"github.com/netresearch/ofelia/middlewares"
-	"github.com/netresearch/ofelia/web"
+	"github.com/lufox-digital/ofelia/core"
+	"github.com/lufox-digital/ofelia/core/persist"
+	"github.com/lufox-digital/ofelia/middlewares"
+	"github.com/lufox-digital/ofelia/web"
 )
 
 // Default listen addresses for the web UI and pprof server. These mirror

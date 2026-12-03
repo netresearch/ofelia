@@ -14,7 +14,7 @@ import (
 
 	defaults "github.com/creasty/defaults"
 
-	"github.com/netresearch/ofelia/config"
+	"github.com/lufox-digital/ofelia/config"
 )
 
 // ValidateCommand validates the config file

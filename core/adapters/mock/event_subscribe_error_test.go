@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/core/adapters/mock"
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/adapters/mock"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 var errSubscribeSentinel = errors.New("subscribe failed")

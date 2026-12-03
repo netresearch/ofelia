@@ -16,7 +16,7 @@ import (
 	"text/template"
 	"time"
 
-	"github.com/netresearch/ofelia/core"
+	"github.com/lufox-digital/ofelia/core"
 )
 
 // Version is set during build and used in webhook templates

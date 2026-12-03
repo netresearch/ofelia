@@ -12,8 +12,8 @@ import (
 
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/netresearch/ofelia/core"
-	webpkg "github.com/netresearch/ofelia/web"
+	"github.com/lufox-digital/ofelia/core"
+	webpkg "github.com/lufox-digital/ofelia/web"
 )
 
 func generateTestHash(password string) string {

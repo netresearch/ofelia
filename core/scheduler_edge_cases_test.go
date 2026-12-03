@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/test/testutil"
+	"github.com/lufox-digital/ofelia/test/testutil"
 )
 
 // ErrorJob is a job that can simulate various error conditions

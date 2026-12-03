@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/cli"
-	"github.com/netresearch/ofelia/core"
-	webpkg "github.com/netresearch/ofelia/web"
+	"github.com/lufox-digital/ofelia/cli"
+	"github.com/lufox-digital/ofelia/core"
+	webpkg "github.com/lufox-digital/ofelia/web"
 )
 
 const (

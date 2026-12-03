@@ -6,7 +6,7 @@ package cli
 import (
 	"testing"
 
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // TestBuildFromString_SaveUndocumentedKeysWarn verifies that the keys which

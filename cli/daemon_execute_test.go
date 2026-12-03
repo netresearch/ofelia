@@ -9,8 +9,8 @@ import (
 	"log/slog"
 	"testing"
 
-	"github.com/netresearch/ofelia/core"
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/core"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // TestDaemonCommand_Execute_BootError tests Execute with boot failure

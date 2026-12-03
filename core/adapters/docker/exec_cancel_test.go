@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // newHangingExecServer stubs a daemon whose exec never produces output or

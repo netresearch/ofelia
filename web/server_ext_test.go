@@ -12,8 +12,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/netresearch/ofelia/core"
-	webpkg "github.com/netresearch/ofelia/web"
+	"github.com/lufox-digital/ofelia/core"
+	webpkg "github.com/lufox-digital/ofelia/web"
 )
 
 func TestCSRFTokenHandler_NoTokenManager(t *testing.T) {

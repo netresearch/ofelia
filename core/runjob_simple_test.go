@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/core/adapters/mock"
+	"github.com/lufox-digital/ofelia/core/adapters/mock"
 )
 
 // Simple unit tests focusing on RunJob business logic without complex Docker mocking

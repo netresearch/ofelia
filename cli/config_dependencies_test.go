@@ -6,8 +6,8 @@ package cli
 import (
 	"testing"
 
-	"github.com/netresearch/ofelia/core/domain"
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // TestBuildFromString_WithDependencies tests parsing of job dependency fields from INI config

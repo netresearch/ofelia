@@ -3,7 +3,7 @@
 
 package cli
 
-import "github.com/netresearch/ofelia/core"
+import "github.com/lufox-digital/ofelia/core"
 
 // apiJobUser is the user a run or exec job created through the web API, or
 // restored from the state file, runs as when [global] default-user is

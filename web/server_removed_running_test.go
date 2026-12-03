@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/core"
+	"github.com/lufox-digital/ofelia/core"
 )
 
 // stoppingJob runs until its context ends and then until release is closed,

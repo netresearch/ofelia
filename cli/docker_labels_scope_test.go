@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/netresearch/ofelia/core/domain"
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // twoStacksSharingServiceName returns two containers from independent Docker

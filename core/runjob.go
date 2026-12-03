@@ -13,7 +13,7 @@ import (
 
 	"github.com/gobs/args"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // RunJob runs a command in a container of its own: it ensures Image is

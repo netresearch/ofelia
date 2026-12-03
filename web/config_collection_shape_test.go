@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/netresearch/ofelia/cli"
+	"github.com/lufox-digital/ofelia/cli"
 )
 
 // TestConfigJobCollectionsMatchTheClientRule pins the assumption that

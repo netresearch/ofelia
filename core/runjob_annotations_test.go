@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/core/adapters/mock"
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/adapters/mock"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // Integration test - Tests that Annotations are passed to Docker

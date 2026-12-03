@@ -10,7 +10,7 @@ import (
 	"os"
 	"syscall"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // snapshotPathPrivate requires current ownership and no group/other access before accepted data can be written

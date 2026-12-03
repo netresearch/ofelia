@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/core/domain"
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // inheritingRunJob is a run job without a max-runtime of its own, the shape

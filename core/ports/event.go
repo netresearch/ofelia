@@ -6,7 +6,7 @@ package ports
 import (
 	"context"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // EventService provides operations for subscribing to Docker events.

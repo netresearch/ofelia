@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 func TestConfigAPI_DoesNotLeakSecrets(t *testing.T) {

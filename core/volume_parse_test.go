@@ -6,7 +6,7 @@ package core
 import (
 	"testing"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 func TestParseVolumeMount(t *testing.T) {

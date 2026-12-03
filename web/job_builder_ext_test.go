@@ -4,8 +4,8 @@
 package web_test
 
 import (
-	"github.com/netresearch/ofelia/cli"
-	webpkg "github.com/netresearch/ofelia/web"
+	"github.com/lufox-digital/ofelia/cli"
+	webpkg "github.com/lufox-digital/ofelia/web"
 )
 
 // withJobBuilder gives srv the job builder the daemon gives it: job assembly

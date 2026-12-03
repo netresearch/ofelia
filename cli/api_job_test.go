@@ -15,10 +15,10 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/netresearch/ofelia/core"
-	"github.com/netresearch/ofelia/core/persist"
-	"github.com/netresearch/ofelia/test"
-	"github.com/netresearch/ofelia/web"
+	"github.com/lufox-digital/ofelia/core"
+	"github.com/lufox-digital/ofelia/core/persist"
+	"github.com/lufox-digital/ofelia/test"
+	"github.com/lufox-digital/ofelia/web"
 )
 
 // apiJobFixture is a daemon as far as jobs created through the web API

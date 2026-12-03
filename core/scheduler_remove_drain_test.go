@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 const drainSkipWarning = "still stopping"

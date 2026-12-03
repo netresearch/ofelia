@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // publishProbeJob writes output and records what SetLastRun receives, at the

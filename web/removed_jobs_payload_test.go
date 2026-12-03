@@ -9,8 +9,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/netresearch/ofelia/core"
-	webpkg "github.com/netresearch/ofelia/web"
+	"github.com/lufox-digital/ofelia/core"
+	webpkg "github.com/lufox-digital/ofelia/web"
 )
 
 // TestRemovedJobsCarryNoRecentRuns pins that the removed list leaves out

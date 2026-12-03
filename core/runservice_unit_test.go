@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/core/adapters/mock"
-	"github.com/netresearch/ofelia/core/domain"
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/core/adapters/mock"
+	"github.com/lufox-digital/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // testRunServiceKit holds mock objects for RunServiceJob unit tests.

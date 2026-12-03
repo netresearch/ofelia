@@ -9,7 +9,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/netresearch/ofelia/test/testutil"
+	"github.com/lufox-digital/ofelia/test/testutil"
 )
 
 // ---------------------------------------------------------------------------

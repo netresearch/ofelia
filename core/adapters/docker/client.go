@@ -22,7 +22,7 @@ import (
 	"github.com/docker/go-connections/tlsconfig"
 	"github.com/moby/moby/client"
 
-	"github.com/netresearch/ofelia/core/ports"
+	"github.com/lufox-digital/ofelia/core/ports"
 )
 
 // defaultNegotiateTimeout bounds the initial Docker API version negotiation.

@@ -11,7 +11,7 @@ import (
 
 	"github.com/gobs/args"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // ErrExecStillRunning and ErrExecOutcomeUnknown classify a canceled job-exec

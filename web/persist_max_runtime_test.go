@@ -12,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/netresearch/ofelia/core"
-	"github.com/netresearch/ofelia/core/persist"
+	"github.com/lufox-digital/ofelia/core"
+	"github.com/lufox-digital/ofelia/core/persist"
 )
 
 // TestPersist_CreateRunJob_WritesMaxRuntime closes the one link of the

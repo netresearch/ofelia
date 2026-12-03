@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	dockeradapter "github.com/netresearch/ofelia/core/adapters/docker"
+	dockeradapter "github.com/lufox-digital/ofelia/core/adapters/docker"
 )
 
 // Tests targeting surviving CONDITIONALS_NEGATION mutations in client.go

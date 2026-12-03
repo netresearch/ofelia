@@ -6,8 +6,8 @@ package web
 import (
 	"errors"
 
-	"github.com/netresearch/ofelia/core"
-	"github.com/netresearch/ofelia/core/persist"
+	"github.com/lufox-digital/ofelia/core"
+	"github.com/lufox-digital/ofelia/core/persist"
 )
 
 // stubJobBuilder builds the bare core job a definition names, for tests of

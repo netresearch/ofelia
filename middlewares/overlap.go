@@ -3,7 +3,7 @@
 
 package middlewares
 
-import "github.com/netresearch/ofelia/core"
+import "github.com/lufox-digital/ofelia/core"
 
 // OverlapConfig configuration for the Overlap middleware
 type OverlapConfig struct {

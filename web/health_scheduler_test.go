@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/netresearch/ofelia/core"
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/core"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // The scheduler check answered "healthy" unconditionally, with a note saying a

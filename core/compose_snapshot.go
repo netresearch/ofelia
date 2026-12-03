@@ -13,7 +13,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 var errInvalidComposeSnapshot = errors.New("invalid compose execution snapshot")

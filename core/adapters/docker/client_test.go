@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	dockeradapter "github.com/netresearch/ofelia/core/adapters/docker"
-	"github.com/netresearch/ofelia/core/ports"
+	dockeradapter "github.com/lufox-digital/ofelia/core/adapters/docker"
+	"github.com/lufox-digital/ofelia/core/ports"
 )
 
 // isCI returns true if running in a CI environment.

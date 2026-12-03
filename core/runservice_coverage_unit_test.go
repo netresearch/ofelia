@@ -6,8 +6,8 @@ package core
 import (
 	"testing"
 
-	"github.com/netresearch/ofelia/core/adapters/mock"
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/core/adapters/mock"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // ---------------------------------------------------------------------------

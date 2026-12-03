@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/core"
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // hangingHandlerProvider implements core.DockerProvider where every

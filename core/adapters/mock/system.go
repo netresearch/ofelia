@@ -7,7 +7,7 @@ import (
 	"context"
 	"sync"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // SystemService is a mock implementation of ports.SystemService.

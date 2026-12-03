@@ -6,7 +6,7 @@ package core
 import (
 	"context"
 
-	"github.com/netresearch/ofelia/core/persist"
+	"github.com/lufox-digital/ofelia/core/persist"
 )
 
 // Workload tombstones carry no active schedule. Restoring a durable policy

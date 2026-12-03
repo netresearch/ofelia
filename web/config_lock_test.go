@@ -6,7 +6,7 @@ package web
 import (
 	"testing"
 
-	"github.com/netresearch/ofelia/core"
+	"github.com/lufox-digital/ofelia/core"
 )
 
 // lockingConfig is a configuration with a read lock, like cli.Config. It

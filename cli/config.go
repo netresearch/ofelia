@@ -19,9 +19,9 @@ import (
 	defaults "github.com/creasty/defaults"
 	ini "gopkg.in/ini.v1"
 
-	"github.com/netresearch/ofelia/config"
-	"github.com/netresearch/ofelia/core"
-	"github.com/netresearch/ofelia/middlewares"
+	"github.com/lufox-digital/ofelia/config"
+	"github.com/lufox-digital/ofelia/core"
+	"github.com/lufox-digital/ofelia/middlewares"
 )
 
 const (

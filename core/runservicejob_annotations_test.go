@@ -8,8 +8,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/netresearch/ofelia/core/adapters/mock"
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/adapters/mock"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 func TestRunServiceJob_Annotations_Integration(t *testing.T) {

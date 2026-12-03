@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // TestContainerServiceAdapter_Inspect_EmptyID pins the contract that

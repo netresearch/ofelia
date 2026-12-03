@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // The swarm adapter's polling loops (WaitForTask, WaitForServiceTasks) were

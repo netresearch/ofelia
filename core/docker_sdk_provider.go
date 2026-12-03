@@ -10,9 +10,9 @@ import (
 	"log/slog"
 	"time"
 
-	dockeradapter "github.com/netresearch/ofelia/core/adapters/docker"
-	"github.com/netresearch/ofelia/core/domain"
-	"github.com/netresearch/ofelia/core/ports"
+	dockeradapter "github.com/lufox-digital/ofelia/core/adapters/docker"
+	"github.com/lufox-digital/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/ports"
 )
 
 // SDKDockerProvider implements DockerProvider using the official Docker SDK.

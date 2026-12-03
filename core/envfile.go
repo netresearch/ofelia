@@ -11,7 +11,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // ErrNilContainerInspector is returned when ResolveEnvFrom is called with a nil provider.

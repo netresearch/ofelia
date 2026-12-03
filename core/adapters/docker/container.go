@@ -18,8 +18,8 @@ import (
 	"github.com/moby/moby/client"
 	ocispec "github.com/opencontainers/image-spec/specs-go/v1"
 
-	"github.com/netresearch/ofelia/core/domain"
-	"github.com/netresearch/ofelia/core/ports"
+	"github.com/lufox-digital/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/ports"
 )
 
 // ContainerServiceAdapter implements ports.ContainerService using Docker SDK.

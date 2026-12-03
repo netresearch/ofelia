@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/netresearch/ofelia/core/adapters/mock"
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/adapters/mock"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // Simple unit tests focusing on ExecJob business logic without complex Docker mocking

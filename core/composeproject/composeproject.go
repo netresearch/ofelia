@@ -31,7 +31,7 @@ import (
 	"github.com/compose-spec/compose-go/v2/types"
 	"github.com/netresearch/go-cron"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // Errors returned for job definitions outside the supported subset. Each

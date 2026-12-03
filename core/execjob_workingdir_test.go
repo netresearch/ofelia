@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/netresearch/ofelia/core/adapters/mock"
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/adapters/mock"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // Integration test - Tests that WorkingDir is actually passed to Docker

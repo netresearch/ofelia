@@ -9,9 +9,9 @@ import (
 
 	"github.com/gobs/args"
 
-	cfgvalidator "github.com/netresearch/ofelia/config"
-	"github.com/netresearch/ofelia/core"
-	"github.com/netresearch/ofelia/core/persist"
+	cfgvalidator "github.com/lufox-digital/ofelia/config"
+	"github.com/lufox-digital/ofelia/core"
+	"github.com/lufox-digital/ofelia/core/persist"
 )
 
 var (

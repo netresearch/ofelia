@@ -9,7 +9,7 @@ import (
 	"io"
 	"sync"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // ImageService is a mock implementation of ports.ImageService.

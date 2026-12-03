@@ -8,8 +8,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/netresearch/ofelia/core/domain"
-	"github.com/netresearch/ofelia/core/ports"
+	"github.com/lufox-digital/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/ports"
 )
 
 // EventService is a mock implementation of ports.EventService.

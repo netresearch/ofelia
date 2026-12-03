@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/netresearch/ofelia/core"
+	"github.com/lufox-digital/ofelia/core"
 )
 
 // HealthStatus represents the overall health status

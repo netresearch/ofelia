@@ -13,9 +13,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/netresearch/ofelia/core"
-	dockeradapter "github.com/netresearch/ofelia/core/adapters/docker"
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core"
+	dockeradapter "github.com/lufox-digital/ofelia/core/adapters/docker"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // ErrNoContainerWithOfeliaEnabled is returned by GetDockerContainers when the

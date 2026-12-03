@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/netresearch/ofelia/static"
+	"github.com/lufox-digital/ofelia/static"
 )
 
 // TestUI_HistoryOutputKeepsExpandedStateAcrossRefresh guards the fix for

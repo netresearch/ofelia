@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/test/testutil"
+	"github.com/lufox-digital/ofelia/test/testutil"
 )
 
 func TestHealthChecker(t *testing.T) {

@@ -9,7 +9,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/netresearch/ofelia/middlewares"
+	"github.com/lufox-digital/ofelia/middlewares"
 )
 
 func TestDeprecationRegistry_Check_SlackWebhook(t *testing.T) {

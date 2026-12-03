@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/netresearch/ofelia/core"
+	"github.com/lufox-digital/ofelia/core"
 )
 
 var (

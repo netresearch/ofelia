@@ -13,10 +13,10 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/netresearch/ofelia/core"
-	"github.com/netresearch/ofelia/core/domain"
-	"github.com/netresearch/ofelia/core/persist"
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/core"
+	"github.com/lufox-digital/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/persist"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // ofelia validate refuses the compose jobs the daemon refuses at load, and

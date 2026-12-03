@@ -6,8 +6,8 @@ package cli
 import (
 	"testing"
 
-	"github.com/netresearch/ofelia/core/domain"
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // FuzzBuildFromString tests INI config parsing with arbitrary input.

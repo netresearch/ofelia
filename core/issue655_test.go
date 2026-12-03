@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // Tests for issue #655: when the wrapper-level deadline (from #651's

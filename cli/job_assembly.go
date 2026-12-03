@@ -8,8 +8,8 @@ import (
 
 	defaults "github.com/creasty/defaults"
 
-	"github.com/netresearch/ofelia/core"
-	"github.com/netresearch/ofelia/middlewares"
+	"github.com/lufox-digital/ofelia/core"
+	"github.com/lufox-digital/ofelia/middlewares"
 )
 
 // assembleJob turns a job definition into a job: it applies Ofelia's

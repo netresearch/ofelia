@@ -8,7 +8,7 @@ import (
 	"io"
 	"time"
 
-	"github.com/netresearch/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/domain"
 )
 
 // DockerProvider defines the interface for Docker operations.

@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/netresearch/ofelia/test"
+	"github.com/lufox-digital/ofelia/test"
 )
 
 // TestProgressIndicator_NonTerminal tests progress indicator in non-terminal mode (simple logging)

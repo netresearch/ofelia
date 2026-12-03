@@ -6,7 +6,7 @@ package cli
 import (
 	"time"
 
-	"github.com/netresearch/ofelia/middlewares"
+	"github.com/lufox-digital/ofelia/middlewares"
 )
 
 // This file forwards label-decoded values for the non-webhook global keys

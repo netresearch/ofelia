@@ -10,8 +10,8 @@ import (
 	"io"
 	"sync"
 
-	"github.com/netresearch/ofelia/core/domain"
-	"github.com/netresearch/ofelia/core/ports"
+	"github.com/lufox-digital/ofelia/core/domain"
+	"github.com/lufox-digital/ofelia/core/ports"
 )
 
 // DockerClient is a mock implementation of ports.DockerClient.
