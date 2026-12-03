@@ -76,7 +76,7 @@ Every asset ships a bundled signature next to it (`<asset>.sigstore.json`):
 ```bash
 cosign verify-blob \
   --bundle ofelia-linux-amd64.sigstore.json \
-  --certificate-identity-regexp "^https://github\.com/netresearch/\.github/\.github/workflows/release-go-app\.yml@" \
+  --certificate-identity-regexp "^https://github\.com/(netresearch|lufox-digital)/\.github/\.github/workflows/release-go-app\.yml@" \
   --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
   ofelia-linux-amd64
 ```
@@ -86,7 +86,7 @@ cosign verify-blob \
 ```bash
 cosign verify-blob \
   --bundle checksums.txt.sigstore.json \
-  --certificate-identity-regexp "^https://github\.com/netresearch/\.github/\.github/workflows/release-go-app\.yml@" \
+  --certificate-identity-regexp "^https://github\.com/(netresearch|lufox-digital)/\.github/\.github/workflows/release-go-app\.yml@" \
   --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
   checksums.txt
 sha256sum -c checksums.txt --ignore-missing
@@ -96,24 +96,24 @@ sha256sum -c checksums.txt --ignore-missing
 
 ```bash
 gh attestation verify <artifact> \
-  --repo netresearch/ofelia \
-  --signer-workflow netresearch/.github/.github/workflows/release-go-app.yml
+  --repo lufox-digital/ofelia \
+  --signer-workflow lufox-digital/.github/.github/workflows/release-go-app.yml
 ```
 
 ### Verify Container Image
 
 The image tag has no `v` prefix, while the release tag does — release `v0.28.0`
-publishes `ghcr.io/netresearch/ofelia:0.28.0`. Pasting the release tag here
+publishes `ghcr.io/lufox-digital/ofelia:0.28.0`. Pasting the release tag here
 fails with a manifest-not-found error rather than a signature error.
 
 ```bash
-cosign verify ghcr.io/netresearch/ofelia:0.28.0 \
-  --certificate-identity-regexp "^https://github\.com/netresearch/\.github/\.github/workflows/release-go-app\.yml@" \
+cosign verify ghcr.io/lufox-digital/ofelia:0.28.0 \
+  --certificate-identity-regexp "^https://github\.com/(netresearch|lufox-digital)/\.github/\.github/workflows/release-go-app\.yml@" \
   --certificate-oidc-issuer "https://token.actions.githubusercontent.com"
 
-gh attestation verify oci://ghcr.io/netresearch/ofelia:0.28.0 \
-  --repo netresearch/ofelia \
-  --signer-workflow netresearch/.github/.github/workflows/release-go-app.yml
+gh attestation verify oci://ghcr.io/lufox-digital/ofelia:0.28.0 \
+  --repo lufox-digital/ofelia \
+  --signer-workflow lufox-digital/.github/.github/workflows/release-go-app.yml
 ```
 
 ## OpenSSF Scorecard Notes
@@ -151,7 +151,7 @@ These are accepted trade-offs documented as part of our security model.
 The `Pinned-Dependencies` check flags references to reusable workflows that are not pinned by commit SHA. This project intentionally references its **own organisation's** reusable workflows via the `@main` ref:
 
 ```yaml
-uses: netresearch/.github/.github/workflows/<workflow>.yml@main
+uses: lufox-digital/.github/.github/workflows/<workflow>.yml@main
 ```
 
 **Third-party actions** (anything outside the `netresearch/` GitHub organisation) MUST still be pinned by full commit SHA — this is enforced by code review and by the Dependabot configuration (`.github/dependabot.yml`), which auto-bumps every SHA-pinned third-party action in the `github-actions` ecosystem on a weekly schedule. The trivy-action supply-chain incident of 2026 reinforced this rule.

@@ -128,7 +128,7 @@ docker run \
   --cap-drop=ALL \
   --read-only \
   -v /var/run/docker.sock:/var/run/docker.sock:ro \
-  ghcr.io/netresearch/ofelia:latest
+  ghcr.io/lufox-digital/ofelia:latest
 ```
 
 ### For Kubernetes

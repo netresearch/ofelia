@@ -105,7 +105,7 @@ changelog:
 
 release:
   github:
-    owner: netresearch
+    owner: lufox-digital
     name: ofelia
   draft: false
   prerelease: auto
