@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 // Package domain contains SDK-agnostic domain models for Docker operations.
@@ -259,7 +259,7 @@ type StopOptions struct {
 	// (which falls back to SIGTERM). Accepts the bare name ("SIGINT") or
 	// just the suffix ("INT"). Requires Docker API v1.42+ (Docker Engine
 	// 20.10+, released 2020-12). See
-	// https://github.com/netresearch/ofelia/issues/234.
+	// https://github.com/lufox-digital/ofelia/issues/234.
 	Signal string
 }
 

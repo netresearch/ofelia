@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 // Package docker provides an adapter for the official Docker SDK.
@@ -36,7 +36,7 @@ const defaultNegotiateTimeout = 30 * time.Second
 // from the handler map, the TrimPrefix in the unix dialer, the error
 // formatter, and tests.
 //
-// Tracking refactor: https://github.com/netresearch/ofelia/issues/617
+// Tracking refactor: https://github.com/lufox-digital/ofelia/issues/617
 const (
 	schemeUnix   = "unix"
 	schemeTCP    = "tcp"
@@ -54,7 +54,7 @@ const (
 // Supported schemes (case-insensitive): unix, tcp, tcp+tls, http, https, npipe.
 // Notably unsupported: ssh, fd. See docs/TROUBLESHOOTING.md.
 //
-// Tracking: https://github.com/netresearch/ofelia/issues/609
+// Tracking: https://github.com/lufox-digital/ofelia/issues/609
 var ErrUnsupportedDockerHostScheme = errors.New("unsupported DOCKER_HOST scheme")
 
 // ErrMissingDockerHostScheme is returned when DOCKER_HOST is non-empty but
@@ -90,7 +90,7 @@ var getenv = os.Getenv
 // drive disableHTTP2AutoConfig — non-TLS schemes MUST suppress Go std lib's
 // lazy HTTP/2 auto-config or the SDK's hijack-path dialer misreads the
 // auto-allocated TLSClientConfig as operator-configured TLS and crashes on
-// plain Docker daemons (https://github.com/netresearch/ofelia/issues/668).
+// plain Docker daemons (https://github.com/lufox-digital/ofelia/issues/668).
 // Driving suppression from the flag — instead of from a call inside each
 // apply function — means a future non-TLS scheme can't silently regress #668
 // by forgetting the call (see #683).
@@ -354,7 +354,7 @@ func NewClientWithConfig(config *ClientConfig) (*Client, error) {
 	// Bound the call so a reachable-but-wedged daemon (e.g. socket proxy with a
 	// hung upstream) cannot hang Ofelia at startup. NegotiateAPIVersion swallows
 	// ping errors silently, so a timeout only bounds the failure case; the
-	// successful path is unaffected. See https://github.com/netresearch/ofelia/issues/608.
+	// successful path is unaffected. See https://github.com/lufox-digital/ofelia/issues/608.
 	negotiateTimeout := config.NegotiateTimeout
 	if negotiateTimeout <= 0 {
 		negotiateTimeout = defaultNegotiateTimeout
@@ -562,7 +562,7 @@ func resolveHostForDispatch(cfg *ClientConfig) (host, scheme string) {
 // TLS Docker hosts (https://, tcp+tls://) leave TLSNextProto nil so ALPN h2
 // negotiation still works there.
 //
-// See https://github.com/netresearch/ofelia/issues/668 and the upstream
+// See https://github.com/lufox-digital/ofelia/issues/668 and the upstream
 // dialer at moby/moby's client/client.go:dialerFromTransport.
 func disableHTTP2AutoConfig(transport *http.Transport) {
 	transport.TLSNextProto = map[string]func(string, *tls.Conn) http.RoundTripper{}
@@ -617,7 +617,7 @@ func applyTCPTransport(transport *http.Transport, _ *ClientConfig, _ string) {
 // switch keyed on cli.proto and ultimately net.Dial(cli.proto, addr).
 // For proto == "http" that becomes net.Dial("http", addr), which Go's
 // net package rejects with "unknown network http" — the bug tracked in
-// https://github.com/netresearch/ofelia/issues/682. Installing a TCP
+// https://github.com/lufox-digital/ofelia/issues/682. Installing a TCP
 // dialer here lets the SDK pick up our DialContext via dialerFromTransport
 // and never hits the broken fallback.
 //
@@ -707,7 +707,7 @@ func validateTLSMaterial(scheme string, config *ClientConfig) error {
 // http.Transport never triggers (it only switches to TLS for https://
 // URLs), so the cert material wired by applyDockerTLS is silently unused.
 // Closes the docker-CLI parity gap from
-// https://github.com/netresearch/ofelia/issues/634.
+// https://github.com/lufox-digital/ofelia/issues/634.
 //
 // All other schemes (tcp+tls://, https://, unix://, http://, npipe://) pass
 // through unchanged: they either already TLS-correctly route through

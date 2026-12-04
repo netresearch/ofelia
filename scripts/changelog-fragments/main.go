@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 // Command changelog-fragments checks and collects the CHANGELOG fragments in
@@ -46,7 +46,7 @@ const gitTimeout = 30 * time.Second
 
 // upstreamURL is the repository whose tags are the releases. A fork's origin
 // often lacks the later tags, so the lookup asks upstream, not origin.
-const upstreamURL = "https://github.com/netresearch/ofelia.git"
+const upstreamURL = "https://github.com/lufox-digital/ofelia.git"
 
 // sections maps a fragment type to its CHANGELOG heading, in the order the
 // headings appear (Keep a Changelog).

@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 package middlewares
@@ -147,7 +147,7 @@ func (v *WebhookSecurityValidator) isAllowedHost(hostname string) bool {
 // in the `webhook-allowed-hosts` INI key would otherwise yield wide-open
 // egress with no operator-visible signal that the allow-list they thought
 // they had configured is actually empty. Tracked in
-// https://github.com/netresearch/ofelia/issues/653.
+// https://github.com/lufox-digital/ofelia/issues/653.
 //
 // Passing nil restores the package defaults silently — used by tests and
 // reload paths that revert state. The warning is reserved for
@@ -199,7 +199,7 @@ func warnIfWideOpenEgress(config *WebhookSecurityConfig) {
 		"hint", "set webhook-allowed-hosts in [global] to a "+
 			"comma-separated list of hostnames or wildcards "+
 			"(e.g. *.slack.com) to restrict egress",
-		"see", "https://github.com/netresearch/ofelia/issues/653",
+		"see", "https://github.com/lufox-digital/ofelia/issues/653",
 	)
 }
 

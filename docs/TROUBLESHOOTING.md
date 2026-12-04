@@ -235,8 +235,8 @@ networks:
 ```
 
 **References**:
-- Issue: [#605](https://github.com/netresearch/ofelia/issues/605)
-- Fix: [#606](https://github.com/netresearch/ofelia/pull/606)
+- Issue: [#605](https://github.com/lufox-digital/ofelia/issues/605)
+- Fix: [#606](https://github.com/lufox-digital/ofelia/pull/606)
 
 ### `run_exec` / exec-attach fails with `tls: first record does not look like a TLS handshake` (v0.25.0 only)
 
@@ -255,7 +255,7 @@ Container discovery succeeds (Ofelia logs the job as registered and started); on
 **Affected Configurations**:
 
 - `DOCKER_HOST=tcp://...` (plain HTTP, no TLS material) — typically routed through `tecnativa/docker-socket-proxy` or another plain-HTTP socket proxy.
-- Not affected: `unix://`, `tcp+tls://`, `https://`, and `tcp://` + `DOCKER_CERT_PATH` (which auto-upgrades to `https://` per [#634](https://github.com/netresearch/ofelia/issues/634)).
+- Not affected: `unix://`, `tcp+tls://`, `https://`, and `tcp://` + `DOCKER_CERT_PATH` (which auto-upgrades to `https://` per [#634](https://github.com/lufox-digital/ofelia/issues/634)).
 
 **Root Cause**:
 
@@ -269,9 +269,9 @@ The regular HTTP path doesn't consult `cli.tlsConfig()` and is unaffected — wh
 2. **No clean workaround for v0.25.0**. Switching to `unix://` (bind-mounting the socket directly) sidesteps the bug but defeats the security purpose of running a socket proxy. Operators who must stay on v0.25.0 should disable `run_exec` jobs or pin to v0.24.1 until the upgrade is feasible.
 
 **References**:
-- Issue: [#668](https://github.com/netresearch/ofelia/issues/668)
-- Fix: [#681](https://github.com/netresearch/ofelia/pull/681)
-- Related sibling fix (`http://` hijack): [#682](https://github.com/netresearch/ofelia/issues/682)
+- Issue: [#668](https://github.com/lufox-digital/ofelia/issues/668)
+- Fix: [#681](https://github.com/lufox-digital/ofelia/pull/681)
+- Related sibling fix (`http://` hijack): [#682](https://github.com/lufox-digital/ofelia/issues/682)
 
 ### `DOCKER_HOST=http://...` exec attach fails with `dial http: unknown network http`
 
@@ -294,7 +294,7 @@ Container discovery succeeds; only the hijack-using APIs fail (`run_exec` / `Con
 
 **Root Cause**:
 
-The Docker SDK's hijack-path dialer falls through to `net.Dial(cli.proto, cli.addr)`. For `proto == "http"` that becomes `net.Dial("http", addr)`, which Go's `net` package rejects — `"http"` is not a valid network name (only `"tcp"`, `"tcp4"`, `"tcp6"`, `"udp"`, `"unix"`, etc.). Distinct root cause from [#668](https://github.com/netresearch/ofelia/issues/668): that one was a runtime mutation triggering `tls.Dial`; this is a static "wrong network constant" failure.
+The Docker SDK's hijack-path dialer falls through to `net.Dial(cli.proto, cli.addr)`. For `proto == "http"` that becomes `net.Dial("http", addr)`, which Go's `net` package rejects — `"http"` is not a valid network name (only `"tcp"`, `"tcp4"`, `"tcp6"`, `"udp"`, `"unix"`, etc.). Distinct root cause from [#668](https://github.com/lufox-digital/ofelia/issues/668): that one was a runtime mutation triggering `tls.Dial`; this is a static "wrong network constant" failure.
 
 **Solutions**:
 
@@ -302,8 +302,8 @@ The Docker SDK's hijack-path dialer falls through to `net.Dial(cli.proto, cli.ad
 2. **Workaround**: use `tcp://host:port` instead of `http://host:port`. Functionally identical for the Docker API; `tcp://` is the documented Docker CLI form.
 
 **References**:
-- Issue: [#682](https://github.com/netresearch/ofelia/issues/682)
-- Fix: [#686](https://github.com/netresearch/ofelia/pull/686)
+- Issue: [#682](https://github.com/lufox-digital/ofelia/issues/682)
+- Fix: [#686](https://github.com/lufox-digital/ofelia/pull/686)
 
 ### Unsupported `DOCKER_HOST` Scheme
 
@@ -318,16 +318,16 @@ against an explicit allow-list. Earlier versions silently fell through to a
 plain-TCP transport for unrecognized schemes (e.g. `ssh://`, `fd://`),
 which produced opaque dial errors. `tcp+tls://` was historically in the
 same boat but is now supported (see the table below — the TLS plumbing
-landed in [#613](https://github.com/netresearch/ofelia/pull/613) and the
-allow-list was re-opened in [#625](https://github.com/netresearch/ofelia/pull/625)).
-See [#609](https://github.com/netresearch/ofelia/issues/609).
+landed in [#613](https://github.com/lufox-digital/ofelia/pull/613) and the
+allow-list was re-opened in [#625](https://github.com/lufox-digital/ofelia/pull/625)).
+See [#609](https://github.com/lufox-digital/ofelia/issues/609).
 
 **Supported schemes** (case-insensitive — `TCP://` is normalized to `tcp://`):
 
 | Scheme | Use case | Transport |
 | --- | --- | --- |
 | `unix://` | Default on Linux/macOS | Unix domain socket, HTTP/1.1 |
-| `tcp://` | Plain TCP to a remote daemon (auto-upgrades to `https://` end-to-end when `DOCKER_CERT_PATH` is set, mirroring the docker CLI — see [#634](https://github.com/netresearch/ofelia/issues/634)) | TCP, HTTP/1.1 (TLS + HTTP/2 via ALPN when upgraded) |
+| `tcp://` | Plain TCP to a remote daemon (auto-upgrades to `https://` end-to-end when `DOCKER_CERT_PATH` is set, mirroring the docker CLI — see [#634](https://github.com/lufox-digital/ofelia/issues/634)) | TCP, HTTP/1.1 (TLS + HTTP/2 via ALPN when upgraded) |
 | `tcp+tls://` | Explicit TLS over TCP (requires `DOCKER_CERT_PATH` / `DOCKER_TLS_VERIFY`) | TLS, HTTP/2 via ALPN |
 | `http://` | Plain HTTP to a remote daemon | TCP, HTTP/1.1 |
 | `https://` | HTTPS to a remote daemon | TLS, HTTP/2 via ALPN |
@@ -372,8 +372,8 @@ SDK provider failed to connect to Docker: pinging docker: ... x509: certificate 
 
 **References**:
 
-- Issue: [#607](https://github.com/netresearch/ofelia/issues/607)
-- Fix: [#613](https://github.com/netresearch/ofelia/pull/613)
+- Issue: [#607](https://github.com/lufox-digital/ofelia/issues/607)
+- Fix: [#613](https://github.com/lufox-digital/ofelia/pull/613)
 
 ### `tcp+tls://` Without Cert Material (fail-closed)
 
@@ -397,8 +397,8 @@ require client auth. Ofelia now fails the construction at startup so the
 misconfiguration is loud rather than silent at runtime.
 
 This is the analog, for `tcp+tls://`, of the silent plain-TCP downgrade
-closed by [#612](https://github.com/netresearch/ofelia/pull/612) /
-[#625](https://github.com/netresearch/ofelia/pull/625).
+closed by [#612](https://github.com/lufox-digital/ofelia/pull/612) /
+[#625](https://github.com/lufox-digital/ofelia/pull/625).
 
 **Resolution**: pick one of the supported sources of cert material; the
 client must find readable `ca.pem`, `cert.pem`, `key.pem` at the path:
@@ -423,8 +423,8 @@ client must find readable `ca.pem`, `cert.pem`, `key.pem` at the path:
 
 **References**:
 
-- Issue: [#627](https://github.com/netresearch/ofelia/issues/627)
-- Trigger: [#625](https://github.com/netresearch/ofelia/pull/625) (re-enabled `tcp+tls://`)
+- Issue: [#627](https://github.com/lufox-digital/ofelia/issues/627)
+- Trigger: [#625](https://github.com/lufox-digital/ofelia/pull/625) (re-enabled `tcp+tls://`)
 
 ### Docker Daemon Wedged (startup or health-check fails fast with `context deadline exceeded`)
 
@@ -458,8 +458,8 @@ The bounds are: 5s for `/health` and `/ready`, 10s for the startup sanity Pings,
 
 **References**:
 
-- Issue: [#608](https://github.com/netresearch/ofelia/issues/608), [#614](https://github.com/netresearch/ofelia/issues/614)
-- Fix: [#611](https://github.com/netresearch/ofelia/pull/611), [#636](https://github.com/netresearch/ofelia/pull/636)
+- Issue: [#608](https://github.com/lufox-digital/ofelia/issues/608), [#614](https://github.com/lufox-digital/ofelia/issues/614)
+- Fix: [#611](https://github.com/lufox-digital/ofelia/pull/611), [#636](https://github.com/lufox-digital/ofelia/pull/636)
 
 ### HTTP/2 Protocol Errors (v0.11.0 Only)
 
@@ -1386,7 +1386,7 @@ mail used to send fine and now fails with one of the messages above.
 **What changed**: The default STARTTLS posture is now `mandatory` (was `opportunistic`).
 The previous default would silently send credentials and message body in cleartext when
 the server did not advertise STARTTLS, which violated the operator's intent. Tracked in
-[#653](https://github.com/netresearch/ofelia/issues/653).
+[#653](https://github.com/lufox-digital/ofelia/issues/653).
 
 **Valid `smtp-tls-policy` values**:
 
@@ -1519,7 +1519,7 @@ docker inspect --format '{{json .Config.Labels}}' ofelia-service | jq 'to_entrie
    in the middleware container by reflect type, so there was no log signal.
    Workaround on affected versions: list the most important webhook FIRST
    in the `webhooks:` string. Permanent fix: upgrade to the next release
-   ([#670](https://github.com/netresearch/ofelia/issues/670)). After upgrade,
+   ([#670](https://github.com/lufox-digital/ofelia/issues/670)). After upgrade,
    webhook-attach failures (unknown name, preset-load failure, missing
    required variable) are logged at `ERROR` level keyed by job name —
    `docker logs ofelia 2>&1 | grep "webhook middleware attach failed"`.
@@ -1980,9 +1980,9 @@ Include the following information:
 
 ### Support Channels
 
-- **GitHub Issues**: https://github.com/netresearch/ofelia/issues
-- **Documentation**: https://github.com/netresearch/ofelia/docs
-- **Security Issues**: security@netresearch.de
+- **GitHub Issues**: https://github.com/lufox-digital/ofelia/issues
+- **Documentation**: https://github.com/lufox-digital/ofelia/docs
+- **Security Issues**: security@lufox.de
 
 ## Related Documentation
 
@@ -1992,4 +1992,4 @@ Include the following information:
 - [PROJECT_INDEX](./PROJECT_INDEX.md) - Overall system architecture
 
 ---
-*For urgent security issues, contact: security@netresearch.de*
+*For urgent security issues, contact: security@lufox.de*

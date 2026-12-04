@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 package middlewares
@@ -151,7 +151,7 @@ func (l *PresetLoader) loadBundledPresets() error {
 // first and never falls through, so a local file at $dir/<name>.yaml meant
 // to override the bundled preset would silently be ignored — surfacing the
 // shadow at AddLocalPresetDir time turns a silent no-op into an actionable
-// warning. See https://github.com/netresearch/ofelia/issues/679.
+// warning. See https://github.com/lufox-digital/ofelia/issues/679.
 //
 // Inverting the lookup order to prefer local files is deliberately rejected:
 // a local typo that accidentally shadows "slack" would silently break Slack
@@ -226,7 +226,7 @@ func (l *PresetLoader) warnOnBundledShadow(dir string) {
 // (Setting `url` alone is not enough once the fallback is disabled: `url`
 // only overrides the preset's url_scheme, not the preset itself.)
 //
-// See https://github.com/netresearch/ofelia/issues/676.
+// See https://github.com/lufox-digital/ofelia/issues/676.
 func (l *PresetLoader) DefaultPreset() string {
 	if l.globalConfig == nil {
 		return DefaultPresetName

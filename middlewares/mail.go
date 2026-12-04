@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 package middlewares
@@ -32,7 +32,7 @@ import (
 // behavior (OpportunisticStartTLS) silently sent credentials and message
 // body in cleartext when the server did not advertise STARTTLS, even when
 // `smtp-tls-skip-verify` was off, which violated the operator's intent.
-// See https://github.com/netresearch/ofelia/issues/653.
+// See https://github.com/lufox-digital/ofelia/issues/653.
 type SMTPTLSPolicy string
 
 // SMTPTLSPolicy constants. The empty string is also accepted (and treated

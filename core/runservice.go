@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 package core
@@ -36,7 +36,7 @@ type RunServiceJob struct {
 	TTY  bool   `default:"false" hash:"true"`
 	// do not use bool values with "default:true" because if
 	// user would set it to "false" explicitly, it still will be
-	// changed to "true" https://github.com/netresearch/ofelia/issues/135
+	// changed to "true" https://github.com/lufox-digital/ofelia/issues/135
 	// so lets use strings here as workaround
 	Delete      string        `default:"true" hash:"true"`
 	Image       string        `hash:"true"`

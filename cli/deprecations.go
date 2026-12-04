@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 package cli
@@ -86,7 +86,7 @@ var Deprecations = []Deprecation{
   id = T.../B...
   secret = XXXX...
 
-See documentation: https://github.com/netresearch/ofelia#webhook-notifications`,
+See documentation: https://github.com/lufox-digital/ofelia#webhook-notifications`,
 		CheckFunc: func(cfg *Config) bool {
 			// Check global slack config
 			if cfg.Global.SlackWebhook != "" {

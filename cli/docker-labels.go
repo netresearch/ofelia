@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 package cli
@@ -31,7 +31,7 @@ const (
 // globalLabelAllowList defines global config keys that may be set via Docker labels.
 // Keys NOT in this list are blocked to prevent privilege escalation (e.g., a container
 // enabling host job execution or disabling web authentication via labels).
-// See: https://github.com/netresearch/ofelia/issues/486
+// See: https://github.com/lufox-digital/ofelia/issues/486
 var globalLabelAllowList = map[string]bool{
 	// Logging & scheduling
 	"log-level":                true,
@@ -147,7 +147,7 @@ func (c *Config) buildFromDockerContainers(containers []DockerContainerInfo) err
 		// volumes-from inheritance. Applies to BOTH job-run and
 		// job-service-run because RunServiceJob.Volume has the same shape
 		// and lands at the same Docker SDK call. See
-		// https://github.com/netresearch/ofelia/issues/462.
+		// https://github.com/lufox-digital/ofelia/issues/462.
 		runJobs = filterJobsWithHostEscalation(runJobs, "job-run", c.logger)
 		serviceJobs = filterJobsWithHostEscalation(serviceJobs, "job-service-run", c.logger)
 
@@ -411,7 +411,7 @@ func (c *Config) scanContainerLabels(m *dockerLabelJobMaps, containerInfo Docker
 // would silently never run. Under the default "service" scope this happens when
 // one daemon watches multiple Compose projects that reuse a service name;
 // switching [global] job-exec-label-scope to "container" or "container-service"
-// keeps the jobs distinct. See https://github.com/netresearch/ofelia/issues/734.
+// keeps the jobs distinct. See https://github.com/lufox-digital/ofelia/issues/734.
 func (c *Config) warnOnExecJobCollisions(m *dockerLabelJobMaps, cs *containerScan) {
 	if c.logger == nil {
 		return // collision warnings need a logger; match the nil-guarded sibling warn paths
@@ -426,7 +426,7 @@ func (c *Config) warnOnExecJobCollisions(m *dockerLabelJobMaps, cs *containerSca
 				"job-exec name collision: %q from container %q is dropped because container %q already defines it — "+
 					"one of the two jobs will silently never run. Set [global] job-exec-label-scope=container "+
 					"(or container-service) to keep jobs from different containers distinct. "+
-					"See https://github.com/netresearch/ofelia/issues/734.",
+					"See https://github.com/lufox-digital/ofelia/issues/734.",
 				scopedName, cs.name, owner))
 		}
 	}
@@ -580,8 +580,8 @@ const (
 //     jobExecScopeService, so no segment is ever empty. Replicas of one scaled
 //     service share both names and still collide.
 //
-// See https://github.com/netresearch/ofelia/issues/734 and
-// https://github.com/netresearch/ofelia/issues/927.
+// See https://github.com/lufox-digital/ofelia/issues/734 and
+// https://github.com/lufox-digital/ofelia/issues/927.
 func getJobPrefix(labels map[string]string, containerName, scope string) string {
 	serviceName := labels[dockerComposeServiceLabel]
 	switch scope {
@@ -623,7 +623,7 @@ func (c *Config) warnUnrecognizedJobExecLabelScope() {
 	}
 	c.logger.Warn(fmt.Sprintf(
 		"unrecognized [global] job-exec-label-scope %q — falling back to %q; valid values are %q, %q, %q, %q. "+
-			"See https://github.com/netresearch/ofelia/issues/734.",
+			"See https://github.com/lufox-digital/ofelia/issues/734.",
 		c.Global.JobExecLabelScope, jobExecScopeService,
 		jobExecScopeService, jobExecScopeContainer, jobExecScopeContainerService, jobExecScopeProjectService))
 }
@@ -720,7 +720,7 @@ func isHostVolumeMount(spec string) bool {
 // the vector class, and the offending specs. Used to extend the
 // AllowHostJobsFromLabels policy beyond job-local / job-compose, closing
 // the escalation vectors tracked in
-// https://github.com/netresearch/ofelia/issues/462.
+// https://github.com/lufox-digital/ofelia/issues/462.
 //
 // Applied to both job-run (core.RunJob.Volume / VolumesFrom) and
 // job-service-run (core.RunServiceJob.Volume — Swarm services that mount
@@ -783,7 +783,7 @@ func filterJobsWithHostEscalation(jobs map[string]map[string]any, jobType string
 			"Host bind mounts and volumes-from inheritance enable container-to-host privilege escalation "+
 			"(volumes-from inherits the donor container's mounts, e.g. /var/run/docker.sock). "+
 			"Set [global] allow-host-jobs-from-labels=true in INI to permit (NOT recommended for multi-tenant hosts). "+
-			"See https://github.com/netresearch/ofelia/issues/462.",
+			"See https://github.com/lufox-digital/ofelia/issues/462.",
 			jobType, name, vectors))
 	}
 	return filtered
@@ -842,7 +842,7 @@ func stripLabelHostEscalationKeys(jobs map[string]map[string]any, jobType string
 				"enable container-to-host / cross-container privilege escalation from an untrusted self-labeling container. "+
 				"The job still runs, but without this key. "+
 				"Set [global] allow-host-jobs-from-labels=true in INI to permit (NOT recommended for multi-tenant hosts). "+
-				"See https://github.com/netresearch/ofelia/security/advisories/GHSA-h7m7-v83x-vfp3.",
+				"See https://github.com/lufox-digital/ofelia/security/advisories/GHSA-h7m7-v83x-vfp3.",
 				jobType, name, key, canonical))
 		}
 	}

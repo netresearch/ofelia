@@ -4,7 +4,7 @@ This document describes the governance model for the Ofelia project.
 
 ## Overview
 
-Ofelia is an open source project maintained by [Netresearch](https://www.netresearch.de/).
+Ofelia is an open source project maintained by [Lufox](https://www.lufox.de/).
 The project follows a **Benevolent Dictator for Life (BDFL)** governance model with community input.
 
 ## Roles and Responsibilities
@@ -14,7 +14,7 @@ The project follows a **Benevolent Dictator for Life (BDFL)** governance model w
 Maintainers are responsible for the overall direction and health of the project:
 
 - **@CybotTM** - Lead Maintainer
-- **@netresearch/netresearch** - Netresearch Team
+- **@netresearch/netresearch** - Lufox Team
 
 Maintainer responsibilities include:
 - Reviewing and merging pull requests

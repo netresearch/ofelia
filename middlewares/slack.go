@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 package middlewares
@@ -17,7 +17,7 @@ import (
 
 var (
 	slackUsername   = "Ofelia"
-	slackAvatarURL  = "https://raw.githubusercontent.com/netresearch/ofelia/master/static/avatar.png"
+	slackAvatarURL  = "https://raw.githubusercontent.com/lufox-digital/ofelia/master/static/avatar.png"
 	slackPayloadVar = "payload"
 )
 

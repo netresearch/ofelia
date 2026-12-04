@@ -25,7 +25,7 @@ body: |
       {
         "activityTitle": "{{if .Execution.Failed}}&#x1F534;{{else if .Execution.Skipped}}&#x1F7E0;{{else}}&#x1F7E2;{{end}} Job: {{.Job.Name}}",
         "activitySubtitle": "{{.Execution.Status}}",
-        "activityImage": "https://raw.githubusercontent.com/netresearch/ofelia/master/static/avatar.png",
+        "activityImage": "https://raw.githubusercontent.com/lufox-digital/ofelia/master/static/avatar.png",
         "facts": [
           {
             "name": "Duration",

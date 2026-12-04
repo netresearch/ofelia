@@ -29,12 +29,12 @@ FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0
 # Dynamic labels (created, version, revision) are added by docker/metadata-action in CI
 LABEL org.opencontainers.image.title="Ofelia" \
       org.opencontainers.image.description="A docker job scheduler (based on mcuadros/ofelia)" \
-      org.opencontainers.image.url="https://github.com/netresearch/ofelia" \
-      org.opencontainers.image.documentation="https://github.com/netresearch/ofelia#readme" \
-      org.opencontainers.image.source="https://github.com/netresearch/ofelia" \
-      org.opencontainers.image.vendor="Netresearch DTT GmbH" \
+      org.opencontainers.image.url="https://github.com/lufox-digital/ofelia" \
+      org.opencontainers.image.documentation="https://github.com/lufox-digital/ofelia#readme" \
+      org.opencontainers.image.source="https://github.com/lufox-digital/ofelia" \
+      org.opencontainers.image.vendor="Lufox Digital GmbH" \
       org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.authors="Netresearch DTT GmbH <info@netresearch.de>" \
+      org.opencontainers.image.authors="Lufox Digital GmbH <info@lufox.de>" \
       org.opencontainers.image.base.name="alpine:3.24"
 
 # This label is required to identify container with ofelia running

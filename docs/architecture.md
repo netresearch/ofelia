@@ -4,7 +4,7 @@ Ofelia is built around a pluggable scheduler that manages different job types an
 
 ## Scheduler
 
-The scheduler wraps [`netresearch/go-cron`](https://github.com/netresearch/go-cron)
+The scheduler wraps [`lufox-digital/go-cron`](https://github.com/lufox-digital/go-cron)
 (a maintained fork of `robfig/cron` with a DAG engine, pause/resume, and
 `@triggered` schedules) and keeps track of all registered jobs. It runs them
 according to their cron expressions and exposes methods to start or stop

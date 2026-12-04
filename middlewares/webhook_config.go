@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 package middlewares
@@ -29,7 +29,7 @@ const (
 // Returned by (*WebhookGlobalConfig).EffectiveDefaultPreset() when
 // DefaultPreset is nil. The matching preset YAML lives at
 // middlewares/presets/json-post.yaml and is embedded into the binary.
-// See https://github.com/netresearch/ofelia/issues/676.
+// See https://github.com/lufox-digital/ofelia/issues/676.
 const DefaultPresetName = "json-post"
 
 // EffectiveDefaultPreset returns the preset name to use as the fallback
@@ -140,7 +140,7 @@ type WebhookGlobalConfig struct {
 	//     error.
 	//   - non-nil non-empty → operator's chosen fallback (custom preset name).
 	//
-	// See https://github.com/netresearch/ofelia/issues/676.
+	// See https://github.com/lufox-digital/ofelia/issues/676.
 	DefaultPreset *string `gcfg:"webhook-default-preset" mapstructure:"webhook-default-preset"`
 }
 

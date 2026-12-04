@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 package web
@@ -153,7 +153,7 @@ const dockerHealthCheckTimeout = 5 * time.Second
 // checkDocker verifies Docker daemon connectivity. Each Docker SDK call is
 // bounded by dockerHealthCheckTimeout so that a wedged daemon - reachable but
 // unresponsive - cannot stall the periodic health-check goroutine and starve
-// /health and /ready of fresh status. See https://github.com/netresearch/ofelia/issues/614.
+// /health and /ready of fresh status. See https://github.com/lufox-digital/ofelia/issues/614.
 func (hc *HealthChecker) checkDocker() {
 	start := time.Now()
 	check := HealthCheck{

@@ -719,7 +719,7 @@ This limits what the Ofelia process and `job-local` commands can do inside the
 Ofelia container. It does not limit what Ofelia can do on the host: access to
 the Docker socket is equivalent to root on the host, whichever user holds it
 (see [ADR-002](./adr/ADR-002-security-boundaries.md)). A default non-root user
-is tracked in [#721](https://github.com/netresearch/ofelia/issues/721).
+is tracked in [#721](https://github.com/lufox-digital/ofelia/issues/721).
 
 **Host-Job Restrictions**:
 ```ini
@@ -747,7 +747,7 @@ The `job-run` and `job-service-run` filter is **per-job**, not per-batch: a job 
 - **Fail closed**: an unexpected internal type for `volume` or `volumes-from` (which would indicate a code change broke the label-parsing contract) drops the job rather than silently bypass the security check.
 - **Privilege-bearing keys** (`privileged`, `env-file`, `env-from`): stripped from every label-sourced job — `privileged` on a `job-exec` reaches `docker exec --privileged`, `env-file` reads a file from ofelia's own filesystem view into the job environment, and `env-from` copies another container's whole environment. Matched by normalized key so casing/separator variants are caught. Unlike the volume filter, the key is stripped in place and the job still runs (unprivileged, without host/cross-container environment); each strip logs a `SECURITY POLICY VIOLATION`.
 
-See [#462](https://github.com/netresearch/ofelia/issues/462) (`volume` / `volumes-from`) and [GHSA-h7m7-v83x-vfp3](https://github.com/netresearch/ofelia/security/advisories/GHSA-h7m7-v83x-vfp3) (`privileged` / `env-file` / `env-from`).
+See [#462](https://github.com/lufox-digital/ofelia/issues/462) (`volume` / `volumes-from`) and [GHSA-h7m7-v83x-vfp3](https://github.com/lufox-digital/ofelia/security/advisories/GHSA-h7m7-v83x-vfp3) (`privileged` / `env-file` / `env-from`).
 
 **Scope of this filter — defense-in-depth, not multi-tenant isolation.** Per [ADR-002](./adr/ADR-002-security-boundaries.md), the trust boundary is *who can set ofelia's config and container labels*, not *what a job may do*: anyone who can define a job already has `docker run` / `docker exec` equivalence. This filter narrows one specific path — a self-labeling container escalating to the **host** or to another container's mounts/environment via labels — and only when `allow-host-jobs-from-labels=false` (the default). It does **not** make ofelia safe to run against untrusted, mutually-distrusting containers. Network attachment (`network=`, delegated to network infrastructure), the command a job runs, and privileges granted through the Docker daemon itself remain the infrastructure's responsibility and are deliberately not filtered. For untrusted multi-tenant hosts, run a separate ofelia instance per tenant — see [ADR-002 → For Multi-Tenant Environments](./adr/ADR-002-security-boundaries.md#for-multi-tenant-environments).
 
@@ -1022,7 +1022,7 @@ The web UI and API are **disabled by default**. If you enable them (`enable-web 
 ## Vulnerability Reporting
 
 ### Security Contact
-- **Email**: security@netresearch.de
+- **Email**: security@lufox.de
 - **PGP Key**: Available on keyserver
 - **Response Time**: 48 hours for acknowledgment
 
@@ -1101,4 +1101,4 @@ All security-relevant events are logged:
 - [PROJECT_INDEX](./PROJECT_INDEX.md) - Overall system architecture
 
 ---
-*For security questions or vulnerability reports, contact: security@netresearch.de*
+*For security questions or vulnerability reports, contact: security@lufox.de*

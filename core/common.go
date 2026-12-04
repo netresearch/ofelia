@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 package core
@@ -362,7 +362,7 @@ type OverlapGuard interface {
 // it has always done.
 //
 // Tracks the structural fix for
-// https://github.com/netresearch/ofelia/issues/672; sibling to #670 /
+// https://github.com/lufox-digital/ofelia/issues/672; sibling to #670 /
 // PR #671 which worked around the multi-webhook case at the webhook layer.
 type keyedMiddleware interface {
 	Key() string

@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 package core
@@ -48,7 +48,7 @@ type ExecJob struct {
 	// parameter. Only honored when TTY is true; otherwise silently
 	// ignored by the daemon. Requires Docker API v1.42+ (Docker Engine
 	// 20.10+, released 2020-12).
-	// See https://github.com/netresearch/ofelia/issues/235.
+	// See https://github.com/lufox-digital/ofelia/issues/235.
 	ConsoleHeight uint `gcfg:"console-height" mapstructure:"console-height" hash:"true"`
 	ConsoleWidth  uint `gcfg:"console-width" mapstructure:"console-width" hash:"true"`
 }

@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 package middlewares
@@ -35,7 +35,7 @@ type Webhook struct {
 // production code paths that construct many webhooks per reconcile
 // (WebhookManager.GetMiddlewares) go through the cached-client path
 // internally to share keep-alive connections across rebuildAllMiddlewares
-// cycles. See https://github.com/netresearch/ofelia/issues/674.
+// cycles. See https://github.com/lufox-digital/ofelia/issues/674.
 //
 // Returns (nil, nil) when config is nil, indicating no middleware should be created.
 func NewWebhook(config *WebhookConfig, loader *PresetLoader) (core.Middleware, error) {
@@ -185,7 +185,7 @@ func (w *Webhook) ContinueOnStop() bool {
 // webhook with the same Config.Name is re-propagated to a job that
 // already has it, the second insertion is correctly skipped.
 //
-// See https://github.com/netresearch/ofelia/issues/672.
+// See https://github.com/lufox-digital/ofelia/issues/672.
 func (w *Webhook) Key() string {
 	return w.Config.Name
 }
@@ -221,7 +221,7 @@ func (w *Webhook) Run(ctx *core.Context) error {
 // has pushed the retry budget to its limit. Without this, SIGTERM on a
 // daemon mid-retry blocked for up to RetryDelay × RetryCount waiting for
 // time.Sleep to return — keeping a goroutine pinned past Scheduler.Stop.
-// See https://github.com/netresearch/ofelia/issues/673.
+// See https://github.com/lufox-digital/ofelia/issues/673.
 func (w *Webhook) sendWithRetry(ctx *core.Context) error {
 	var lastErr error
 
@@ -278,7 +278,7 @@ func (w *Webhook) send(ctx *core.Context) error {
 	// write is also drained on SIGTERM / job-level deadline expiry — not
 	// just the inter-attempt backoff in sendWithRetry. Without this,
 	// shutdown still blocked for up to w.Config.Timeout per in-flight
-	// request. See https://github.com/netresearch/ofelia/issues/673.
+	// request. See https://github.com/lufox-digital/ofelia/issues/673.
 	reqCtx, cancel := context.WithTimeout(ctx.RunContext(), w.Config.Timeout)
 	defer cancel()
 
@@ -562,7 +562,7 @@ func (m *WebhookManager) GetGlobalMiddlewares() ([]core.Middleware, error) {
 // webhook names into a single composite — propagating globals via the
 // scheduler's middleware chain doesn't work because core.middlewareContainer
 // would dedup the scheduler's *WebhookMiddleware against the job's own. See
-// https://github.com/netresearch/ofelia/issues/670.
+// https://github.com/lufox-digital/ofelia/issues/670.
 func (m *WebhookManager) GlobalWebhookNames() []string {
 	return ParseWebhookNames(m.globalConfig.Webhooks)
 }

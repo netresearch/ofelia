@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 package cli
@@ -96,12 +96,12 @@ type Config struct {
 		//     reuse a service name (restores the #86/#114 protection).
 		//   - "container-service": {container}.{service}.{job} — descriptive and
 		//     collision-safe; falls back to {container}.{job} for non-Compose
-		//     containers. See https://github.com/netresearch/ofelia/issues/734.
+		//     containers. See https://github.com/lufox-digital/ofelia/issues/734.
 		//   - "project-service": {project}.{service}.{job} — tells apart Compose
 		//     projects that reuse a service name; replicas of one scaled service
 		//     still share the name. A container without both Compose labels is
 		//     named as under "service". See
-		//     https://github.com/netresearch/ofelia/issues/927.
+		//     https://github.com/lufox-digital/ofelia/issues/927.
 		// INI-only (not exposed via container labels): it is a daemon-wide
 		// naming policy and a single container must not redefine how every other
 		// container's jobs are named.
@@ -1102,7 +1102,7 @@ func (c *Config) buildSchedulerMiddlewares(sh *core.Scheduler) {
 // jobName is used only in the error log so operators can locate the offending
 // job from a multi-job daemon.
 //
-// See https://github.com/netresearch/ofelia/issues/670.
+// See https://github.com/lufox-digital/ofelia/issues/670.
 func attachJobWebhookMiddlewares(
 	logger *slog.Logger,
 	jobName string,
@@ -1782,7 +1782,7 @@ type DockerConfig struct {
 	// (count+1) × dockerStartupPingTimeout + Σ backoffs.
 	// Can be set via --docker-startup-retry-count or
 	// OFELIA_DOCKER_STARTUP_RETRY_COUNT. See
-	// https://github.com/netresearch/ofelia/issues/523.
+	// https://github.com/lufox-digital/ofelia/issues/523.
 	StartupRetryCount int `mapstructure:"startup-retry-count" validate:"gte=0,lte=20" default:"0"`
 
 	// StartupRetryInterval is the base interval between Docker connection

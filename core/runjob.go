@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 package core
@@ -38,7 +38,7 @@ type RunJob struct {
 
 	// do not use bool values with "default:true" because if
 	// user would set it to "false" explicitly, it still will be
-	// changed to "true" https://github.com/netresearch/ofelia/issues/135
+	// changed to "true" https://github.com/lufox-digital/ofelia/issues/135
 	// so lets use strings here as workaround
 	Delete string `default:"true" hash:"true"`
 	Pull   string `default:"true" hash:"true"`
@@ -64,7 +64,7 @@ type RunJob struct {
 	// (SIGINT), Java thread-dump-on-quit (SIGQUIT), or custom cleanup
 	// handlers (SIGUSR1/SIGUSR2). Requires Docker API v1.42+ (Docker
 	// Engine 20.10+, released 2020-12). See
-	// https://github.com/netresearch/ofelia/issues/234.
+	// https://github.com/lufox-digital/ofelia/issues/234.
 	StopSignal string `gcfg:"stop-signal" mapstructure:"stop-signal" hash:"true"`
 
 	// StopTimeout is the grace period between the stop signal (see

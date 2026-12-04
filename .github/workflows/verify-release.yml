@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2025-2026 Netresearch DTT GmbH
+# Copyright (c) 2025-2026 Lufox Digital GmbH
 #
 # Re-verifies a published release the way a user following SECURITY.md would:
 # every signature, the checksum manifest, build provenance, and the container

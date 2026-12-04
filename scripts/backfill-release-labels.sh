@@ -10,7 +10,7 @@ set -euo pipefail
 
 DRY_RUN="${1:-}"
 readonly DRY_RUN_FLAG="--dry-run"
-REPO="netresearch/ofelia"
+REPO="lufox-digital/ofelia"
 
 # Colors for output
 RED='\033[0;31m'

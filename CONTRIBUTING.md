@@ -293,7 +293,7 @@ job.Run(ctx)
 
 Some code picks a security setting from what it finds at run time, for example "no config file, so the unauthenticated web UI stays off". For such a change, the PR description lists every class of input the decision can see and states which way the decision goes for each class. A class that leads to the less safe setting gets a reason in a code comment. A test covers each class. The reviewer checks that the list is complete.
 
-The classes that [#981](https://github.com/netresearch/ofelia/pull/981) needed for a config path show the depth this takes:
+The classes that [#981](https://github.com/lufox-digital/ofelia/pull/981) needed for a config path show the depth this takes:
 
 - the path does not exist
 - the path exists but cannot be read
@@ -303,7 +303,7 @@ The classes that [#981](https://github.com/netresearch/ofelia/pull/981) needed f
 - the path is a directory
 - the same path on Windows, where `\` separates directories and does not escape a glob character
 
-The Go behaviours behind these cases are described in [filepath-globs.md](https://github.com/netresearch/go-development-skill/blob/main/skills/go-development/references/filepath-globs.md) of the go-development skill.
+The Go behaviours behind these cases are described in [filepath-globs.md](https://github.com/lufox-digital/go-development-skill/blob/main/skills/go-development/references/filepath-globs.md) of the go-development skill.
 
 ## Pull Request Process
 
@@ -390,7 +390,7 @@ gh attestation verify ofelia-linux-amd64 \
   --signer-workflow lufox-digital/.github/.github/workflows/release-go-app.yml
 ```
 
-The signing identity is the reusable workflow in `netresearch/.github`, not
+The signing identity is the reusable workflow in `lufox-digital/.github`, not
 this repository — see [SECURITY.md](SECURITY.md) for the full procedure.
 
 ## Questions or Issues?

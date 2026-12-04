@@ -30,7 +30,7 @@ A running daemon keeps a job disabled when a config reload replaces it: a change
 
 ## State File (`--state-file`)
 
-When the daemon runs with `--state-file=/path/to/state.json` (or `OFELIA_STATE_FILE=...`), Ofelia persists API-mutated state to disk so changes survive restarts ([#593](https://github.com/netresearch/ofelia/issues/593)):
+When the daemon runs with `--state-file=/path/to/state.json` (or `OFELIA_STATE_FILE=...`), Ofelia persists API-mutated state to disk so changes survive restarts ([#593](https://github.com/lufox-digital/ofelia/issues/593)):
 
 - **Jobs created/updated via `POST /api/jobs/create` or `/api/jobs/update`** are recorded on each successful call and reapplied on the next daemon boot
 - **Disable flags** (`POST /api/jobs/disable` / `/enable`) are persisted regardless of the job's origin — operators can pause an INI-defined job from the UI and the pause survives restart
@@ -297,7 +297,7 @@ You can enable `include-stopped` via the env var **`OFELIA_DOCKER_INCLUDE_STOPPE
 
 #### Retry the Docker connection at startup (OFELIA_DOCKER_STARTUP_RETRY_*, --docker-startup-retry-*)
 
-Ofelia pings Docker once at startup and exits when that ping fails. On a TCP-based Docker host — a socket proxy, a remote daemon, Docker-in-Docker — the daemon is often not reachable yet in the first seconds after the stack comes up, and Ofelia exits before it becomes reachable ([#522](https://github.com/netresearch/ofelia/issues/522)).
+Ofelia pings Docker once at startup and exits when that ping fails. On a TCP-based Docker host — a socket proxy, a remote daemon, Docker-in-Docker — the daemon is often not reachable yet in the first seconds after the stack comes up, and Ofelia exits before it becomes reachable ([#522](https://github.com/lufox-digital/ofelia/issues/522)).
 
 Two settings make it wait instead. Both are available as an environment variable, a flag, and a key under `[docker]`:
 
@@ -544,7 +544,7 @@ So an empty `user` on a job is "inherit", not "container default". Only
 
 **`default` is reserved for that meaning.** A container user literally named
 `default` cannot be selected at either level, because the value is always read
-as the sentinel ([#718](https://github.com/netresearch/ofelia/issues/718)).
+as the sentinel ([#718](https://github.com/lufox-digital/ofelia/issues/718)).
 
 For `[global] default-user` there is a second spelling that avoids the
 collision — an empty value means the same thing — and it is the one to prefer.
@@ -1223,7 +1223,7 @@ For non-Compose containers (without the `com.docker.compose.service` label), the
 
 #### Collision-safe scoping for multi-project hosts (`job-exec-label-scope`)
 
-The default `{service}.{job}` naming is **load-bearing** for the cross-container references above, but it is **not collision-safe** when one central Ofelia daemon watches several independent Compose projects that share a service name. Two stacks deployed from the same template — e.g. `acme-web` and `globex-web`, both with Compose service `web` and an identical `ofelia.job-exec.sync-news` label — both collapse to the single key `web.sync-news`. Only the first container (running → newest → name order) wins; the other stack's job is dropped (see [#734](https://github.com/netresearch/ofelia/issues/734)). Whenever this happens Ofelia logs a `job-exec name collision` **warning** naming both containers and this option, so a dropped job is never lost silently — but you still need to pick a collision-safe scope below to actually run both jobs.
+The default `{service}.{job}` naming is **load-bearing** for the cross-container references above, but it is **not collision-safe** when one central Ofelia daemon watches several independent Compose projects that share a service name. Two stacks deployed from the same template — e.g. `acme-web` and `globex-web`, both with Compose service `web` and an identical `ofelia.job-exec.sync-news` label — both collapse to the single key `web.sync-news`. Only the first container (running → newest → name order) wins; the other stack's job is dropped (see [#734](https://github.com/lufox-digital/ofelia/issues/734)). Whenever this happens Ofelia logs a `job-exec name collision` **warning** naming both containers and this option, so a dropped job is never lost silently — but you still need to pick a collision-safe scope below to actually run both jobs.
 
 The `[global]` option `job-exec-label-scope` controls how job-exec names are scoped:
 
