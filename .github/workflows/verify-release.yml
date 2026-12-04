@@ -33,7 +33,7 @@ concurrency:
 
 jobs:
   # The container tag drops the leading "v" while the release tag keeps it, so
-  # ghcr.io/netresearch/ofelia:v0.28.1 does not exist and :0.28.1 does. GitHub
+  # ghcr.io/lufox-digital/ofelia:v0.28.1 does not exist and :0.28.1 does. GitHub
   # expressions cannot strip a prefix, hence this job.
   refs:
     name: Resolve refs
@@ -81,13 +81,13 @@ jobs:
           esac
           {
             echo "tag=$TAG"
-            echo "image=ghcr.io/netresearch/ofelia:${TAG#v}"
+            echo "image=ghcr.io/lufox-digital/ofelia:${TAG#v}"
           } >> "$GITHUB_OUTPUT"
 
   verify:
     name: Verify
     needs: refs
-    uses: netresearch/.github/.github/workflows/verify-release.yml@main
+    uses: lufox-digital/.github/.github/workflows/verify-release.yml@main
     with:
       tag: ${{ needs.refs.outputs.tag }}
       container-image: ${{ needs.refs.outputs.image }}

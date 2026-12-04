@@ -69,9 +69,9 @@ This file explains repo‑wide conventions and where to find scoped rules.
 
 ## Release process
 - **Pushing the tag is the release.** `release.yml` triggers on `push` of a
-  `v*` tag and calls `netresearch/.github/.github/workflows/release-go-app.yml@main`,
+  `v*` tag and calls `lufox-digital/.github/.github/workflows/release-go-app.yml@main`,
   which creates the GitHub release, the binaries, the SLSA provenance, the
-  SBOMs and the `ghcr.io/netresearch/ofelia` image tags. `verify-release.yml`
+  SBOMs and the `ghcr.io/lufox-digital/ofelia` image tags. `verify-release.yml`
   runs afterwards against the published result.
 - **Never run `gh release create`.** CI owns creation, and under immutable
   releases a lightweight tag from that command burns the version name

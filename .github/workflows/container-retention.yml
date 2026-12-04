@@ -14,7 +14,7 @@ permissions: {}
 
 jobs:
   retention:
-    uses: netresearch/.github/.github/workflows/ghcr-retention.yml@main
+    uses: lufox-digital/.github/.github/workflows/ghcr-retention.yml@main
     with:
       package-name: ${{ github.event.repository.name }}
       dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}

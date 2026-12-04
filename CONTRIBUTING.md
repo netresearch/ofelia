@@ -380,14 +380,14 @@ Users can verify releases:
 # Verify a binary against its bundled signature
 cosign verify-blob \
   --bundle ofelia-linux-amd64.sigstore.json \
-  --certificate-identity-regexp "^https://github\.com/netresearch/\.github/\.github/workflows/release-go-app\.yml@" \
+  --certificate-identity-regexp "^https://github\.com/lufox-digital/\.github/\.github/workflows/release-go-app\.yml@" \
   --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
   ofelia-linux-amd64
 
 # Verify build provenance
 gh attestation verify ofelia-linux-amd64 \
-  --repo netresearch/ofelia \
-  --signer-workflow netresearch/.github/.github/workflows/release-go-app.yml
+  --repo lufox-digital/ofelia \
+  --signer-workflow lufox-digital/.github/.github/workflows/release-go-app.yml
 ```
 
 The signing identity is the reusable workflow in `netresearch/.github`, not

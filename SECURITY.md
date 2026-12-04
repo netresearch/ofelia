@@ -76,7 +76,7 @@ Every asset ships a bundled signature next to it (`<asset>.sigstore.json`):
 ```bash
 cosign verify-blob \
   --bundle ofelia-linux-amd64.sigstore.json \
-  --certificate-identity-regexp "^https://github\.com/netresearch/\.github/\.github/workflows/release-go-app\.yml@" \
+  --certificate-identity-regexp "^https://github\.com/lufox-digital/\.github/\.github/workflows/release-go-app\.yml@" \
   --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
   ofelia-linux-amd64
 ```
@@ -86,7 +86,7 @@ cosign verify-blob \
 ```bash
 cosign verify-blob \
   --bundle checksums.txt.sigstore.json \
-  --certificate-identity-regexp "^https://github\.com/netresearch/\.github/\.github/workflows/release-go-app\.yml@" \
+  --certificate-identity-regexp "^https://github\.com/lufox-digital/\.github/\.github/workflows/release-go-app\.yml@" \
   --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
   checksums.txt
 sha256sum -c checksums.txt --ignore-missing
@@ -96,8 +96,8 @@ sha256sum -c checksums.txt --ignore-missing
 
 ```bash
 gh attestation verify <artifact> \
-  --repo netresearch/ofelia \
-  --signer-workflow netresearch/.github/.github/workflows/release-go-app.yml
+  --repo lufox-digital/ofelia \
+  --signer-workflow lufox-digital/.github/.github/workflows/release-go-app.yml
 ```
 
 ### Verify Container Image
@@ -108,13 +108,27 @@ fails with a manifest-not-found error rather than a signature error.
 
 ```bash
 cosign verify ghcr.io/netresearch/ofelia:0.28.0 \
-  --certificate-identity-regexp "^https://github\.com/netresearch/\.github/\.github/workflows/release-go-app\.yml@" \
+  --certificate-identity-regexp "^https://github\.com/lufox-digital/\.github/\.github/workflows/release-go-app\.yml@" \
   --certificate-oidc-issuer "https://token.actions.githubusercontent.com"
 
 gh attestation verify oci://ghcr.io/netresearch/ofelia:0.28.0 \
-  --repo netresearch/ofelia \
-  --signer-workflow netresearch/.github/.github/workflows/release-go-app.yml
+  --repo lufox-digital/ofelia \
+  --signer-workflow lufox-digital/.github/.github/workflows/release-go-app.yml
 ```
+
+Releases and images published before the organisation rename (2026-12-04) are signed with the old identity `https://github.com/netresearch/…`, so the commands above reject them; this includes the images still served from `ghcr.io/netresearch/` until GitHub has moved the packages. Do not widen the patterns to the old name: `netresearch` now belongs to another organisation. Verify such an artifact against the immutable IDs of this repository (`497944124`) and of our organisation (`151247`) and a signing time before the rename instead (tested on 2026-12-04 with gh 2.106.0 on an image signed on 2026-11-16):
+
+```bash
+set -o pipefail
+gh attestation download oci://ghcr.io/netresearch/ofelia:0.28.0 --owner lufox-digital
+BUNDLE=sha256:<digest>.jsonl   # the file name gh attestation download printed
+TZ=UTC gh attestation verify oci://ghcr.io/netresearch/ofelia:0.28.0 \
+  --bundle "$BUNDLE" --owner netresearch --format json \
+  | jq -e 'all(.[]; .verificationResult.signature.certificate.sourceRepositoryOwnerIdentifier == "151247" and .verificationResult.signature.certificate.sourceRepositoryIdentifier == "497944124" and (.verificationResult.signature.certificate.buildSignerURI | startswith("https://github.com/netresearch/.github/.github/workflows/release-go-app.yml@"))
+      and (.verificationResult.verifiedTimestamps | length > 0 and all(.[]; .timestamp < "2026-12-04T07:05:24Z")))'
+```
+
+`--bundle` takes the attestation from the downloaded file instead of the attestation API of the old organisation name (the image digest is still resolved from the registry); `pipefail` makes a failed `gh` step fail the whole check; the repository ID, the signer workflow, the owner ID and the transparency-log time bind the signature to this repository's release and rule out one made by the new owner of the old name.
 
 ## OpenSSF Scorecard Notes
 
@@ -151,10 +165,10 @@ These are accepted trade-offs documented as part of our security model.
 The `Pinned-Dependencies` check flags references to reusable workflows that are not pinned by commit SHA. This project intentionally references its **own organisation's** reusable workflows via the `@main` ref:
 
 ```yaml
-uses: netresearch/.github/.github/workflows/<workflow>.yml@main
+uses: lufox-digital/.github/.github/workflows/<workflow>.yml@main
 ```
 
-**Third-party actions** (anything outside the `netresearch/` GitHub organisation) MUST still be pinned by full commit SHA — this is enforced by code review and by the Dependabot configuration (`.github/dependabot.yml`), which auto-bumps every SHA-pinned third-party action in the `github-actions` ecosystem on a weekly schedule. The trivy-action supply-chain incident of 2026 reinforced this rule.
+**Third-party actions** (anything outside the `lufox-digital/` GitHub organisation) MUST still be pinned by full commit SHA — this is enforced by code review and by the Dependabot configuration (`.github/dependabot.yml`), which auto-bumps every SHA-pinned third-party action in the `github-actions` ecosystem on a weekly schedule. The trivy-action supply-chain incident of 2026 reinforced this rule.
 
 **Rationale for `@main` on first-party workflows:**
 
