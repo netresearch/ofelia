@@ -382,7 +382,7 @@ func TestSchedulerGracefulShutdown(t *testing.T) {
 	t.Parallel()
 	scheduler := NewScheduler(newDiscardLogger())
 
-	longRunningJob := NewMockControlledJob("long-job", "@every 1s")
+	longRunningJob := NewMockControlledJob("long-job", "@triggered")
 
 	if err := scheduler.AddJob(longRunningJob); err != nil {
 		t.Fatalf("Failed to add long-running job: %v", err)
