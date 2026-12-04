@@ -705,7 +705,7 @@ DOCKER_GID=$(stat -c %g /var/run/docker.sock)
 docker run -d --user "65534:${DOCKER_GID}" \
   -v /var/run/docker.sock:/var/run/docker.sock:ro \
   -v "$PWD/ofelia.ini:/etc/ofelia/config.ini:ro" \
-  ghcr.io/lufox-digital/ofelia:latest
+  ghcr.io/netresearch/ofelia:latest
 ```
 
 In Compose, set `user: "65534:${DOCKER_GID}"` on the `ofelia` service and
@@ -768,7 +768,7 @@ services:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
 
   ofelia:
-    image: ghcr.io/lufox-digital/ofelia:latest
+    image: ghcr.io/netresearch/ofelia:latest
     expose:
       - "8080"
     environment:
@@ -885,7 +885,7 @@ spec:
 ```yaml
 services:
   ofelia:
-    image: ghcr.io/lufox-digital/ofelia:latest
+    image: ghcr.io/netresearch/ofelia:latest
     user: "1000:1000"  # Non-root user
     cap_drop:
       - ALL
@@ -901,11 +901,11 @@ services:
 **Container Scanning**:
 ```bash
 # Trivy
-trivy image ghcr.io/lufox-digital/ofelia:latest
+trivy image ghcr.io/netresearch/ofelia:latest
 
 # Clair
 docker run -p 6060:6060 -d --name clair clair
-clairctl analyze ghcr.io/lufox-digital/ofelia:latest
+clairctl analyze ghcr.io/netresearch/ofelia:latest
 ```
 
 **Code Scanning**:

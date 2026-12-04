@@ -380,7 +380,7 @@ Users can verify releases:
 # Verify a binary against its bundled signature
 cosign verify-blob \
   --bundle ofelia-linux-amd64.sigstore.json \
-  --certificate-identity-regexp "^https://github\.com/(netresearch|lufox-digital)/\.github/\.github/workflows/release-go-app\.yml@" \
+  --certificate-identity-regexp "^https://github\.com/lufox-digital/\.github/\.github/workflows/release-go-app\.yml@" \
   --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
   ofelia-linux-amd64
 

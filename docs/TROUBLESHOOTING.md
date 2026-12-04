@@ -142,7 +142,7 @@ docker exec ofelia id
    # docker-compose.yml
    services:
      ofelia:
-       image: ghcr.io/lufox-digital/ofelia:latest
+       image: ghcr.io/netresearch/ofelia:latest
        userns_mode: "host"  # Bypass namespace remapping
        volumes:
          - /var/run/docker.sock:/var/run/docker.sock:ro
@@ -210,7 +210,7 @@ The custom HTTP transport built inside the Docker SDK adapter chose its dialer f
 ```yaml
 services:
   ofelia:
-    image: ghcr.io/lufox-digital/ofelia:0.24.1
+    image: ghcr.io/netresearch/ofelia:0.24.1
     environment:
       DOCKER_HOST: tcp://ofelia-socket-proxy:2375
     networks: [ofelia-socket-proxy]
@@ -787,7 +787,7 @@ services:
 ```yaml
 services:
   ofelia:
-    image: ghcr.io/lufox-digital/ofelia:latest
+    image: ghcr.io/netresearch/ofelia:latest
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     labels:

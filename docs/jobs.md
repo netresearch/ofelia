@@ -200,7 +200,7 @@ docker run -it --rm \
     --label ofelia.job-run.print-write-date.volume="/tmp/test:/tmp/test:rw" \
     --label ofelia.job-run.print-write-date.environment="FOO=bar" \
     --label ofelia.job-run.print-write-date.command="sh -c 'date | tee -a /tmp/test/date'" \
-        ghcr.io/lufox-digital/ofelia:latest daemon
+        ghcr.io/netresearch/ofelia:latest daemon
 
 # Example with annotations for tracking and observability
 docker run -it --rm \
@@ -210,7 +210,7 @@ docker run -it --rm \
     --label ofelia.job-run.backup.image="postgres:15" \
     --label ofelia.job-run.backup.command="pg_dump mydb" \
     --label ofelia.job-run.backup.annotations='["team=platform", "project=core-infra", "env=prod"]' \
-        ghcr.io/lufox-digital/ofelia:latest daemon
+        ghcr.io/netresearch/ofelia:latest daemon
 ```
 
 ## `local`
@@ -406,7 +406,7 @@ host paths. Mount the project directory at the same path it has on the host:
 ```yaml
 services:
   ofelia:
-    image: ghcr.io/lufox-digital/ofelia:latest-compose
+    image: ghcr.io/netresearch/ofelia:latest-compose
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./ofelia.ini:/etc/ofelia/config.ini:ro

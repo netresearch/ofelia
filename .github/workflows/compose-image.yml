@@ -165,7 +165,7 @@ jobs:
             --pattern checksums.txt --pattern checksums.txt.sigstore.json
           cosign verify-blob --bundle verify/checksums.txt.sigstore.json \
             --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-            --certificate-identity-regexp '^https://github\.com/(netresearch|lufox-digital)/\.github/\.github/workflows/release-go-app\.yml@refs/heads/main$' \
+            --certificate-identity-regexp '^https://github\.com/lufox-digital/\.github/\.github/workflows/release-go-app\.yml@refs/heads/main$' \
             verify/checksums.txt
           echo "checksums-sha256=$(sha256sum verify/checksums.txt | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 

@@ -57,7 +57,7 @@ services:
       ofelia.job-exec.db-backup.user: "postgres"
   
   ofelia:
-    image: ghcr.io/lufox-digital/ofelia:latest
+    image: ghcr.io/netresearch/ofelia:latest
     depends_on:
       - postgres
     volumes:
@@ -395,7 +395,7 @@ command = pg_dumpall -U postgres > /backups/dev_$(date +\%Y\%m\%d).sql
 ```yaml
 services:
   ofelia:
-    image: ghcr.io/lufox-digital/ofelia:latest
+    image: ghcr.io/netresearch/ofelia:latest
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     environment:
@@ -463,7 +463,7 @@ environment = REGION=asia
 ```yaml
 services:
   ofelia:
-    image: ghcr.io/lufox-digital/ofelia:latest
+    image: ghcr.io/netresearch/ofelia:latest
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     environment:
