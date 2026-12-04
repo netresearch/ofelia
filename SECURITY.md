@@ -16,7 +16,7 @@ We take security seriously. If you discover a security vulnerability, please rep
 ### How to Report
 
 1. **Do NOT open a public GitHub issue** for security vulnerabilities
-2. Report via [GitHub Security Advisories](https://github.com/netresearch/ofelia/security/advisories/new)
+2. Report via [GitHub Security Advisories](https://github.com/lufox-digital/ofelia/security/advisories/new)
 3. Or email the maintainers directly (see repository contacts)
 
 ### What to Include
@@ -64,7 +64,7 @@ This project implements several security measures:
 
 ## Verifying Releases
 
-Releases are built by a reusable workflow in `netresearch/.github`, so the
+Releases are built by a reusable workflow in `lufox-digital/.github`, so the
 signing identity is that workflow rather than this repository. Verification
 fails without the `--certificate-identity-regexp` / `--signer-workflow` flags
 below.
@@ -172,12 +172,12 @@ uses: lufox-digital/.github/.github/workflows/<workflow>.yml@main
 
 **Rationale for `@main` on first-party workflows:**
 
-- The `netresearch/.github` repository is owned by the same organisation and protected by the same access controls as this repository
+- The `lufox-digital/.github` repository is owned by the same organisation and protected by the same access controls as this repository
 - Pinning by SHA on first-party reusable workflows would require a Renovate/Dependabot cycle across every consumer repository for every improvement to the shared workflow, with no security benefit (the source of truth is the same set of maintainers)
 - The shared workflows themselves pin all their internal third-party action calls by SHA, so the supply-chain surface area is contained at the central repository
-- Trade-off accepted: a compromise of a `netresearch/.github` maintainer account would cascade to consumers. This is mitigated by branch protection and the same review requirements on the central repository
+- Trade-off accepted: a compromise of a `lufox-digital/.github` maintainer account would cascade to consumers. This is mitigated by branch protection and the same review requirements on the central repository
 
-Open Scorecard "Pinned-Dependencies" alerts that reference `netresearch/.github/.github/workflows/*.yml@main` are dismissed as "Won't fix — first-party reusable workflow, see SECURITY.md".
+Open Scorecard "Pinned-Dependencies" alerts that reference `lufox-digital/.github/.github/workflows/*.yml@main` are dismissed as "Won't fix — first-party reusable workflow, see SECURITY.md".
 
 ## Branch Protection Settings
 
@@ -208,7 +208,7 @@ With these settings, solo developers can:
 
 This repository targets the following scorecard improvements:
 
-- ✅ **Pinned-Dependencies**: All third-party GitHub Actions pinned by SHA (first-party `netresearch/.github` reusable workflows use `@main` — see [policy above](#pinned-dependencies-first-party-reusable-workflows))
+- ✅ **Pinned-Dependencies**: All third-party GitHub Actions pinned by SHA (first-party `lufox-digital/.github` reusable workflows use `@main` — see [policy above](#pinned-dependencies-first-party-reusable-workflows))
 - ✅ **Token-Permissions**: Minimal permissions in workflows
 - ✅ **Security-Policy**: This file exists
 - ✅ **SAST**: CodeQL and gosec enabled

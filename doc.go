@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 // Ofelia is a job scheduler for Docker hosts, and a replacement for cron in
@@ -15,6 +15,6 @@
 // Slack, generic webhooks), and the daemon optionally serves a web UI and REST
 // API for inspecting and managing jobs.
 //
-// See https://github.com/netresearch/ofelia for configuration reference and
+// See https://github.com/lufox-digital/ofelia for configuration reference and
 // deployment guides.
 package main

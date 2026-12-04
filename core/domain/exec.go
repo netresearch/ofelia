@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 package domain
@@ -40,7 +40,7 @@ type ExecConfig struct {
 	// nil means use Docker's default. Only honored by the Docker daemon
 	// when Tty is true — otherwise silently ignored. Requires Docker API
 	// v1.42+ (Docker Engine 20.10+, released 2020-12). See
-	// https://github.com/netresearch/ofelia/issues/235.
+	// https://github.com/lufox-digital/ofelia/issues/235.
 	ConsoleSize *[2]uint
 }
 

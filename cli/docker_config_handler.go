@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 package cli
@@ -29,7 +29,7 @@ var ErrNoContainerWithOfeliaEnabled = errors.New("couldn't find containers with 
 // post-construction check). Without this, a daemon that completes API
 // negotiation but then wedges on /_ping would hang Ofelia at startup. The
 // bound is generous because daemon startup is one-shot and operators expect
-// a clear error within a few seconds. See https://github.com/netresearch/ofelia/issues/614.
+// a clear error within a few seconds. See https://github.com/lufox-digital/ofelia/issues/614.
 const dockerStartupPingTimeout = 10 * time.Second
 
 // dockerEventTypeContainer is the Docker event filter "type" value for
@@ -59,7 +59,7 @@ type DockerHandler struct {
 	pollingFallback    time.Duration // Auto-enable polling if events fail
 
 	// Startup retry — see DockerConfig.StartupRetryCount / .StartupRetryInterval
-	// and https://github.com/netresearch/ofelia/issues/523. Honored by both
+	// and https://github.com/lufox-digital/ofelia/issues/523. Honored by both
 	// the buildSDKProvider post-construction ping and the NewDockerHandler
 	// externally-provided-provider ping.
 	startupRetryCount    int
@@ -247,7 +247,7 @@ func (c *DockerHandler) buildSDKProvider() (core.DockerProvider, error) {
 //
 // Returns the last attempt's Ping error on exhaustion; returns a
 // wrapped context error if canceled during a backoff window.
-// See https://github.com/netresearch/ofelia/issues/523.
+// See https://github.com/lufox-digital/ofelia/issues/523.
 func pingWithRetry(ctx context.Context, provider core.DockerProvider, count int, baseInterval time.Duration, logger *slog.Logger) error {
 	const maxBackoffStep = 5 * time.Minute
 	var lastErr error

@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 package cli
@@ -490,7 +490,7 @@ func pickWebhookLabel(globals map[string]any, canonical string, logger *slog.Log
 				logger.Warn("DEPRECATED Docker label key — use the new prefixed form",
 					"legacy_key", "ofelia."+legacy,
 					"new_key", "ofelia."+canonical,
-					"see", "https://github.com/netresearch/ofelia/issues/620")
+					"see", "https://github.com/lufox-digital/ofelia/issues/620")
 			}
 		}
 		return s, true

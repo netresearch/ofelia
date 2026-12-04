@@ -101,7 +101,7 @@ slack-only-on-error = false
 ```json
 {
   "username": "Ofelia",
-  "icon_url": "https://raw.githubusercontent.com/netresearch/ofelia/master/static/avatar.png",
+  "icon_url": "https://raw.githubusercontent.com/lufox-digital/ofelia/master/static/avatar.png",
   "attachments": [{
     "color": "good",
     "title": "Job: backup-db",

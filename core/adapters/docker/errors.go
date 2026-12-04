@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 package docker
@@ -30,9 +30,9 @@ var ErrNilDockerClient = errors.New("docker adapter: nil SDK client")
 // `tcp://` and `https://` remain fail-open (tcp:// is ambiguous; https://
 // follows the upstream SDK's documented fail-open-with-warning posture).
 //
-// [#612]: https://github.com/netresearch/ofelia/pull/612
-// [#625]: https://github.com/netresearch/ofelia/pull/625
-// [#627]: https://github.com/netresearch/ofelia/issues/627
+// [#612]: https://github.com/lufox-digital/ofelia/pull/612
+// [#625]: https://github.com/lufox-digital/ofelia/pull/625
+// [#627]: https://github.com/lufox-digital/ofelia/issues/627
 var ErrTCPTLSRequiresCertMaterial = errors.New("tcp+tls:// requires TLS material")
 
 // ErrHTTPSRequiresUsableCertMaterial is returned by NewClientWithConfig when
@@ -52,7 +52,7 @@ var ErrTCPTLSRequiresCertMaterial = errors.New("tcp+tls:// requires TLS material
 // on the system CA bundle); we only fail closed when material IS configured
 // but unloadable. This is the silent-downgrade vector closed by [#653].
 //
-// [#653]: https://github.com/netresearch/ofelia/issues/653
+// [#653]: https://github.com/lufox-digital/ofelia/issues/653
 var ErrHTTPSRequiresUsableCertMaterial = errors.New("https:// has TLS material configured but it is unreadable or invalid")
 
 // ErrNilContainerConfig is returned by ContainerServiceAdapter.Create when

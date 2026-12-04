@@ -232,7 +232,7 @@ The request body (`jobRequest`) accepts:
 | Field | Type | Notes |
 |---|---|---|
 | `name` | string | required; ≤256 chars, no control characters |
-| `type` | string | `run`, `exec`, `local`, `compose`; omitted means `local`. Anything else is rejected with `unknown job type`. Service jobs cannot be created over the API — see [#816](https://github.com/netresearch/ofelia/issues/816) |
+| `type` | string | `run`, `exec`, `local`, `compose`; omitted means `local`. Anything else is rejected with `unknown job type`. Service jobs cannot be created over the API — see [#816](https://github.com/lufox-digital/ofelia/issues/816) |
 | `schedule` | string | cron expression or `@shortcut` |
 | `command` | string | |
 | `image` | string | `run` jobs; a `run` job needs `image` or `container` |
@@ -241,7 +241,7 @@ The request body (`jobRequest`) accepts:
 | `service` | string | `compose` jobs: the service to run or exec |
 | `exec` | bool | `compose` jobs: exec in a running service |
 | `user` | string | `run` and `exec` jobs: the user the container runs as. Omitting it takes `[global] default-user`; `default` selects the container's own user, as for an INI job's `user` |
-| `maxRuntime` | string | `run` jobs and `compose` jobs without `exec` (rejected with `exec`); Go duration, e.g. `30m`. Omitting it inherits `[global] max-runtime`, and falls back to the scheduler's 24h default only when no global is set; `"0s"` means the same and is not a way to ask for no bound. Same ladder an INI `[job-run]` section climbs ([#806](https://github.com/netresearch/ofelia/issues/806)) |
+| `maxRuntime` | string | `run` jobs and `compose` jobs without `exec` (rejected with `exec`); Go duration, e.g. `30m`. Omitting it inherits `[global] max-runtime`, and falls back to the scheduler's 24h default only when no global is set; `"0s"` means the same and is not a way to ask for no bound. Same ladder an INI `[job-run]` section climbs ([#806](https://github.com/lufox-digital/ofelia/issues/806)) |
 
 Returns `201 Created`. Validation failures return `400 Bad Request`.
 API-created jobs are persisted and survive restarts.

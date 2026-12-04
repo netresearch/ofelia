@@ -190,9 +190,9 @@ label names use the same `webhook-*` prefix as the INI keys:
 | `ofelia.webhook-preset-cache-ttl` | Cache lifetime for remote presets (e.g. `12h`). INI value wins on conflict. |
 | `ofelia.webhook-default-preset` | Preset name used when a webhook omits `preset` (default: `json-post`, the bundled JSON POST preset). Set to empty to opt out — every webhook must then declare `preset` explicitly. INI value wins on conflict. See [Custom Webhooks](#custom-webhooks-url-only-no-custom-preset). |
 
-> **Security:** the SSRF-sensitive webhook globals listed above are intentionally **not** accepted from container labels to prevent a malicious container from widening the network egress surface or pointing the preset cache at an attacker-controlled directory. They must be set in the INI `[global]` section. See [#486](https://github.com/netresearch/ofelia/issues/486).
+> **Security:** the SSRF-sensitive webhook globals listed above are intentionally **not** accepted from container labels to prevent a malicious container from widening the network egress surface or pointing the preset cache at an attacker-controlled directory. They must be set in the INI `[global]` section. See [#486](https://github.com/lufox-digital/ofelia/issues/486).
 
-> **Deprecated:** the unprefixed legacy form `ofelia.webhooks` is still accepted for backward compatibility but logs a one-shot deprecation warning. Migrate to the `webhook-` prefixed form shown above. The other unprefixed legacy forms (`ofelia.allow-remote-presets`, `ofelia.trusted-preset-sources`, `ofelia.preset-cache-ttl`, `ofelia.preset-cache-dir`) were never accepted from labels because their canonical forms are INI-only. See [#620](https://github.com/netresearch/ofelia/issues/620).
+> **Deprecated:** the unprefixed legacy form `ofelia.webhooks` is still accepted for backward compatibility but logs a one-shot deprecation warning. Migrate to the `webhook-` prefixed form shown above. The other unprefixed legacy forms (`ofelia.allow-remote-presets`, `ofelia.trusted-preset-sources`, `ofelia.preset-cache-ttl`, `ofelia.preset-cache-dir`) were never accepted from labels because their canonical forms are INI-only. See [#620](https://github.com/lufox-digital/ofelia/issues/620).
 
 ### Configuration Precedence
 
@@ -238,7 +238,7 @@ Ofelia includes presets for popular notification services:
 | `retry-count` | int | Number of retries on failure (default: `3`) |
 | `retry-delay` | duration | Delay between retries (default: `5s`) |
 
-> **Shutdown behavior:** Retries and in-flight HTTP requests both observe scheduler cancellation, so `SIGTERM` drains the webhook stack promptly rather than blocking for `retry-delay × retry-count` (plus one `timeout` for the in-flight request). Since v0.25.1 ([#673](https://github.com/netresearch/ofelia/issues/673)).
+> **Shutdown behavior:** Retries and in-flight HTTP requests both observe scheduler cancellation, so `SIGTERM` drains the webhook stack promptly rather than blocking for `retry-delay × retry-count` (plus one `timeout` for the in-flight request). Since v0.25.1 ([#673](https://github.com/lufox-digital/ofelia/issues/673)).
 
 ### Job Webhook Assignment
 
@@ -327,9 +327,9 @@ webhook-default-preset = json-post
 > `webhook-allowed-hosts`, `webhook-allow-remote-presets`) remain INI-only and
 > must be set in the INI `[global]` section so a malicious container cannot widen
 > the network egress surface or repoint preset loading. See
-> [#486](https://github.com/netresearch/ofelia/issues/486),
-> [#620](https://github.com/netresearch/ofelia/issues/620), and
-> [#640](https://github.com/netresearch/ofelia/issues/640).
+> [#486](https://github.com/lufox-digital/ofelia/issues/486),
+> [#620](https://github.com/lufox-digital/ofelia/issues/620), and
+> [#640](https://github.com/lufox-digital/ofelia/issues/640).
 
 ## Preset Examples
 
@@ -680,7 +680,7 @@ Templates support these helper functions:
 4. **GitHub shorthand** — `gh:owner/repo/path/file.yaml@ref`.
 5. **Remote URLs** — `https://...`/`http://...` (requires `webhook-allow-remote-presets = true` AND a matching entry in `webhook-trusted-preset-sources`).
 
-> **Bundled wins:** a file at `<local-preset-dir>/json-post.yaml` will **not** override the bundled `json-post` preset — the bundled lookup at step 1 fires first and never falls through. To make collisions visible, Ofelia emits a startup `slog.Warn` per local `.yaml` file whose stem matches a bundled preset name. Rename the local file (e.g. `my-json-post.yaml`) to use it via step 3. This precedence is intentional: inverting it would let a local typo (e.g. an accidentally-saved `slack.yaml`) silently break Slack delivery for every webhook on the host. See [#679](https://github.com/netresearch/ofelia/issues/679).
+> **Bundled wins:** a file at `<local-preset-dir>/json-post.yaml` will **not** override the bundled `json-post` preset — the bundled lookup at step 1 fires first and never falls through. To make collisions visible, Ofelia emits a startup `slog.Warn` per local `.yaml` file whose stem matches a bundled preset name. Rename the local file (e.g. `my-json-post.yaml`) to use it via step 3. This precedence is intentional: inverting it would let a local typo (e.g. an accidentally-saved `slack.yaml`) silently break Slack delivery for every webhook on the host. See [#679](https://github.com/lufox-digital/ofelia/issues/679).
 
 Custom presets use YAML format:
 

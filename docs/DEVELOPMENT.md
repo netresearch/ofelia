@@ -13,7 +13,7 @@
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/netresearch/ofelia.git
+git clone https://github.com/lufox-digital/ofelia.git
 cd ofelia
 ```
 

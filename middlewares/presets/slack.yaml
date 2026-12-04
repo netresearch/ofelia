@@ -22,7 +22,7 @@ variables:
 body: |
   {
     "username": "Ofelia",
-    "icon_url": "https://raw.githubusercontent.com/netresearch/ofelia/master/static/avatar.png",
+    "icon_url": "https://raw.githubusercontent.com/lufox-digital/ofelia/master/static/avatar.png",
     "text": "Job *{{.Job.Name}}* finished in *{{.Execution.Duration}}*",
     "attachments": [
       {

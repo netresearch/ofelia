@@ -1,17 +1,17 @@
 # Ofelia - a job scheduler
 
-[![Template Drift](https://github.com/netresearch/ofelia/actions/workflows/check-template-drift.yml/badge.svg)](https://github.com/netresearch/ofelia/actions/workflows/check-template-drift.yml)
-[![managed by netresearch/.github templates](https://img.shields.io/badge/template-netresearch%2F.github-2F99A4?logo=github)](https://github.com/netresearch/.github/tree/main/templates/go-app)
+[![Template Drift](https://github.com/lufox-digital/ofelia/actions/workflows/check-template-drift.yml/badge.svg)](https://github.com/lufox-digital/ofelia/actions/workflows/check-template-drift.yml)
+[![managed by lufox-digital/.github templates](https://img.shields.io/badge/template-lufox--digital%2F.github-2F99A4?logo=github)](https://github.com/lufox-digital/.github/tree/main/templates/go-app)
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/netresearch/ofelia.svg)](https://pkg.go.dev/github.com/netresearch/ofelia)
-[![CI](https://github.com/netresearch/ofelia/actions/workflows/ci.yml/badge.svg)](https://github.com/netresearch/ofelia/actions/workflows/ci.yml)
+[![CI](https://github.com/lufox-digital/ofelia/actions/workflows/ci.yml/badge.svg)](https://github.com/lufox-digital/ofelia/actions/workflows/ci.yml)
 [![CodSpeed](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json&style=flat&label=benchmarks&logo=codspeed)](https://codspeed.io/netresearch/ofelia)
 [![codecov](https://codecov.io/gh/netresearch/ofelia/graph/badge.svg)](https://codecov.io/gh/netresearch/ofelia)
-[![CodeQL](https://github.com/netresearch/ofelia/actions/workflows/codeql.yml/badge.svg)](https://github.com/netresearch/ofelia/actions/workflows/codeql.yml)
-[![GitHub release](https://img.shields.io/github/v/release/netresearch/ofelia)](https://github.com/netresearch/ofelia/releases/latest)
-[![Go Version](https://img.shields.io/github/go-mod/go-version/netresearch/ofelia)](go.mod)
-[![License](https://img.shields.io/github/license/netresearch/ofelia)](LICENSE)
-[![Container Image](https://img.shields.io/badge/ghcr.io-netresearch%2Fofelia-blue)](https://github.com/netresearch/ofelia/pkgs/container/ofelia)
+[![CodeQL](https://github.com/lufox-digital/ofelia/actions/workflows/codeql.yml/badge.svg)](https://github.com/lufox-digital/ofelia/actions/workflows/codeql.yml)
+[![GitHub release](https://img.shields.io/github/v/release/lufox-digital/ofelia)](https://github.com/lufox-digital/ofelia/releases/latest)
+[![Go Version](https://img.shields.io/github/go-mod/go-version/lufox-digital/ofelia)](go.mod)
+[![License](https://img.shields.io/github/license/lufox-digital/ofelia)](LICENSE)
+[![Container Image](https://img.shields.io/badge/ghcr.io-netresearch%2Fofelia-blue)](https://github.com/lufox-digital/ofelia/pkgs/container/ofelia)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/11513/badge)](https://www.bestpractices.dev/projects/11513)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/netresearch/ofelia/badge)](https://securityscorecards.dev/viewer/?uri=github.com/netresearch/ofelia)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-3.0-4baaaa.svg)](CODE_OF_CONDUCT.md)
@@ -113,9 +113,9 @@ The image exposes a Docker health check so you can use `depends_on.condition: se
 
 ### Standalone
 
-If you don't want to run **Ofelia** using our (Docker) container image, you can download a binary from [our releases page](https://github.com/netresearch/ofelia/releases).
+If you don't want to run **Ofelia** using our (Docker) container image, you can download a binary from [our releases page](https://github.com/lufox-digital/ofelia/releases).
 
-    wget https://github.com/netresearch/ofelia/releases/latest
+    wget https://github.com/lufox-digital/ofelia/releases/latest
 
 Alternatively, you can build Ofelia from source:
 
@@ -629,9 +629,9 @@ Detailed documentation is available in the [`docs/`](docs/) directory:
 
 This project uses GitHub Issues as a living roadmap:
 
-- **[Feature Requests](https://github.com/netresearch/ofelia/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement)** - Planned enhancements and new features
-- **[Bug Reports](https://github.com/netresearch/ofelia/issues?q=is%3Aissue+is%3Aopen+label%3Abug)** - Known issues being addressed
-- **[Good First Issues](https://github.com/netresearch/ofelia/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)** - Great starting points for contributors
+- **[Feature Requests](https://github.com/lufox-digital/ofelia/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement)** - Planned enhancements and new features
+- **[Bug Reports](https://github.com/lufox-digital/ofelia/issues?q=is%3Aissue+is%3Aopen+label%3Abug)** - Known issues being addressed
+- **[Good First Issues](https://github.com/lufox-digital/ofelia/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)** - Great starting points for contributors
 
 ### Current Focus Areas
 
@@ -640,7 +640,7 @@ This project uses GitHub Issues as a living roadmap:
 3. **Configuration** - More flexible job configuration options
 4. **Web UI** - Continued improvements to the management interface
 
-Want to influence the roadmap? [Open an issue](https://github.com/netresearch/ofelia/issues/new) or contribute a PR!
+Want to influence the roadmap? [Open an issue](https://github.com/lufox-digital/ofelia/issues/new) or contribute a PR!
 
 ## License
 

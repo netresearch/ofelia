@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 package core
@@ -124,7 +124,7 @@ func (re *RetryExecutor) ExecuteWithRetry(job Job, ctx *Context, runFunc func(*C
 		// SIGTERM drains promptly even mid-retry. Pre-fix this was a bare
 		// time.Sleep that blocked daemon shutdown for up to RetryDelay ×
 		// MaxRetries. Fixes
-		// https://github.com/netresearch/ofelia/issues/687; sibling to the
+		// https://github.com/lufox-digital/ofelia/issues/687; sibling to the
 		// webhook backoff fix in #685 / #673.
 		runCtx := ctx.RunContext()
 		select {

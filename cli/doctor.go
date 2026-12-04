@@ -1,4 +1,4 @@
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 
 package cli
@@ -24,7 +24,7 @@ const (
 // doctorDockerCallTimeout bounds each Docker SDK call performed by the doctor
 // command (Ping and per-image HasImageLocally). Without this, a wedged daemon
 // would hang the very diagnostic tool meant to surface this kind of failure.
-// See https://github.com/netresearch/ofelia/issues/614.
+// See https://github.com/lufox-digital/ofelia/issues/614.
 const doctorDockerCallTimeout = 5 * time.Second
 
 // DoctorCommand runs comprehensive health checks on Ofelia configuration and environment
@@ -517,7 +517,7 @@ func (c *DoctorCommand) checkDockerImages(report *DoctorReport) {
 		// Bound each lookup independently so a wedged daemon does not hang
 		// the whole diagnostic, and so a slow daemon with many images is not
 		// falsely failed by a single overall budget. See
-		// https://github.com/netresearch/ofelia/issues/614.
+		// https://github.com/lufox-digital/ofelia/issues/614.
 		imgCtx, imgCancel := context.WithTimeout(context.Background(), doctorDockerCallTimeout)
 		hasImage, err := provider.HasImageLocally(imgCtx, image)
 		imgCancel()

@@ -1,6 +1,6 @@
 //go:build e2e && unix
 
-// Copyright (c) 2025-2026 Netresearch DTT GmbH
+// Copyright (c) 2025-2026 Lufox Digital GmbH
 // SPDX-License-Identifier: MIT
 package e2e
 
