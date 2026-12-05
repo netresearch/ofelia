@@ -1,0 +1,2 @@
+- The OpenSSF Scorecard badge and viewer link point to `lufox-digital`, where the current Scorecard results are published.
+- GitHub team handles name the `lufox-digital` teams that CODEOWNERS already uses.
