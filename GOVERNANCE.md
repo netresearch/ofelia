@@ -14,7 +14,7 @@ The project follows a **Benevolent Dictator for Life (BDFL)** governance model w
 Maintainers are responsible for the overall direction and health of the project:
 
 - **@CybotTM** - Lead Maintainer
-- **@netresearch/netresearch** - Lufox Team
+- **@lufox-digital/netresearch** - Lufox Team
 
 Maintainer responsibilities include:
 - Reviewing and merging pull requests
@@ -36,7 +36,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute.
 ### Security Team
 
 The security team handles vulnerability reports:
-- **@netresearch/sec** - Security Team
+- **@lufox-digital/sec** - Security Team
 
 See [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
 
