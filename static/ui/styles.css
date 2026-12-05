@@ -147,6 +147,10 @@ body.compact { --pico-spacing: .5rem; --pico-typography-spacing-vertical: .5rem;
      dark background. 6% of the contrast color reads in both themes and
      feeds Pico's odd-row rule and our history pair rule alike. */
   --pico-table-row-stripped-background-color: color-mix(in srgb, var(--pico-contrast) 6%, transparent);
+  /* The page surface, resolved here on :root. Pico redefines
+     --pico-background-color inside every button as the button fill, so a
+     descendant that wants the page colour reads this alias instead. */
+  --page-surface: var(--pico-background-color);
 }
 
 /* Light surfaces: Lufox beige page, white cards, ink text. The same
@@ -274,8 +278,10 @@ td.wrap { white-space: normal; word-break: break-all; }
 .tab-badge { background: var(--pico-primary-background); color: var(--pico-primary-inverse); border-radius: 999px;
   padding: 0 .45rem; margin-left: .3rem; vertical-align: middle; }
 /* Page-surface text on the muted fill: 5.5:1 light, 6.6:1 dark (white
-   on the dark theme's muted grey would reach only 2.7:1). */
-.tab-badge.muted { background: var(--pico-muted-color); color: var(--pico-background-color); }
+   on the dark theme's muted grey would reach only 2.7:1). The badge sits
+   inside a tab button, so it reads --page-surface: in a button
+   --pico-background-color is the button's primary fill. */
+.tab-badge.muted { background: var(--pico-muted-color); color: var(--page-surface); }
 
 /* Action buttons — soft chips: faint brand-blue fill, ink SVG icon;
    delete is red-tinted at rest. Icon colors come from --action-fg/--action-del-fg. */
