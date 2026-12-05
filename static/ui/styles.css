@@ -9,8 +9,33 @@ html.compact-early body,
 body.compact { --pico-spacing: .5rem; --pico-typography-spacing-vertical: .5rem; --pico-font-size: 87.5%;
   --chip-size: 1.7rem; --icon-size: 14px; --dot-size: 8px; }
 
+/* ── Lufox typefaces ──
+   Self-hosted, because the CSP (default-src 'self') and the brand rules
+   both rule out loading them from Google. Variable latin and latin-ext
+   subsets from @fontsource-variable/manrope and
+   @fontsource-variable/ibm-plex-sans 5.3.0; SIL Open Font License 1.1,
+   texts in fonts/OFL-*.txt. Manrope sets headings, the product name,
+   tabs and stat values; IBM Plex Sans sets everything else. */
+@font-face { font-family: "Manrope"; font-style: normal; font-display: swap;
+  font-weight: 200 800; src: url("fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Manrope"; font-style: normal; font-display: swap;
+  font-weight: 200 800; src: url("fonts/manrope-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-display: swap;
+  font-weight: 100 700; src: url("fonts/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-display: swap;
+  font-weight: 100 700; src: url("fonts/ibm-plex-sans-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
 /* ── Shared layout tokens ── */
 :root {
+  /* Lufox type stacks. Pico reads --pico-font-family-sans-serif for all
+     text; the emoji tail keeps the timezone select's emoji rendering. */
+  --lx-font-display: Manrope, "Helvetica Neue", Arial, sans-serif;
+  --lx-font-text: "IBM Plex Sans", system-ui, sans-serif;
+  --pico-font-family-sans-serif: var(--lx-font-text), var(--pico-font-family-emoji);
   /* Horizontal page-edge padding shared by the nav bar and the footer,
      so both full-width bars stay aligned. */
   --layout-pad-x: 1rem;
@@ -248,7 +273,9 @@ td.wrap { white-space: normal; word-break: break-all; }
 .tab-panel.active { display: block; }
 .tab-badge { background: var(--pico-primary-background); color: var(--pico-primary-inverse); border-radius: 999px;
   padding: 0 .45rem; margin-left: .3rem; vertical-align: middle; }
-.tab-badge.muted { background: var(--pico-muted-color); }
+/* Page-surface text on the muted fill: 5.5:1 light, 6.6:1 dark (white
+   on the dark theme's muted grey would reach only 2.7:1). */
+.tab-badge.muted { background: var(--pico-muted-color); color: var(--pico-background-color); }
 
 /* Action buttons — soft chips: faint brand-blue fill, ink SVG icon;
    delete is red-tinted at rest. Icon colors come from --action-fg/--action-del-fg. */
@@ -494,10 +521,28 @@ th[data-sort].sort-desc::after { opacity: 1; background-color: var(--pico-primar
 /* Empty state */
 .empty { color: var(--pico-muted-color); font-style: italic; padding: .5rem 0; }
 
-/* Nav branding */
-.brand { display: flex; align-items: baseline; gap: .3rem; }
+/* Lufox display face for headings, the product name, tabs and stat values. */
+h1, h2, h3, h4, h5, h6,
+.brand strong,
+.tabs button,
+.stat-card .stat-value { font-family: var(--lx-font-display); }
+
+/* Nav branding. The Lufox logo files are shipped unmodified, one per
+   theme, at the 24px minimum height of the brand rules; the CSS shows
+   the one matching the active theme (a <picture> media query would only
+   follow the system setting, not the theme toggle). */
+.brand { display: flex; align-items: center; gap: .3rem; }
 .brand strong { font-size: 1.1rem; }
-.brand small { font-size: var(--fs-2xs); color: var(--pico-muted-color); }
+.brand small { display: inline-flex; align-items: center; gap: .3rem;
+  font-size: var(--fs-2xs); color: var(--pico-muted-color); }
+.brand-logo { display: block; height: 24px; width: auto; }
+.brand-logo.logo-dark { display: none; }
+:root[data-theme="dark"] .brand-logo.logo-light { display: none; }
+:root[data-theme="dark"] .brand-logo.logo-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .brand-logo.logo-light { display: none; }
+  :root:not([data-theme]) .brand-logo.logo-dark { display: block; }
+}
 
 /* Nav controls — comfortable (base) */
 .nav-controls { display: flex; align-items: center; gap: var(--gap-sm); }
