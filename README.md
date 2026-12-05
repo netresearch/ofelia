@@ -1,7 +1,7 @@
 # Ofelia - a job scheduler
 
 [![Template Drift](https://github.com/lufox-digital/ofelia/actions/workflows/check-template-drift.yml/badge.svg)](https://github.com/lufox-digital/ofelia/actions/workflows/check-template-drift.yml)
-[![managed by lufox-digital/.github templates](https://img.shields.io/badge/template-lufox--digital%2F.github-2F99A4?logo=github)](https://github.com/lufox-digital/.github/tree/main/templates/go-app)
+[![managed by lufox-digital/.github templates](https://img.shields.io/badge/template-lufox--digital%2F.github-2563EB?logo=github)](https://github.com/lufox-digital/.github/tree/main/templates/go-app)
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/netresearch/ofelia.svg)](https://pkg.go.dev/github.com/netresearch/ofelia)
 [![CI](https://github.com/lufox-digital/ofelia/actions/workflows/ci.yml/badge.svg)](https://github.com/lufox-digital/ofelia/actions/workflows/ci.yml)
