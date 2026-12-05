@@ -9,8 +9,33 @@ html.compact-early body,
 body.compact { --pico-spacing: .5rem; --pico-typography-spacing-vertical: .5rem; --pico-font-size: 87.5%;
   --chip-size: 1.7rem; --icon-size: 14px; --dot-size: 8px; }
 
+/* ── Lufox typefaces ──
+   Self-hosted, because the CSP (default-src 'self') and the brand rules
+   both rule out loading them from Google. Variable latin and latin-ext
+   subsets from @fontsource-variable/manrope and
+   @fontsource-variable/ibm-plex-sans 5.3.0; SIL Open Font License 1.1,
+   texts in fonts/OFL-*.txt. Manrope sets headings, the product name,
+   tabs and stat values; IBM Plex Sans sets everything else. */
+@font-face { font-family: "Manrope"; font-style: normal; font-display: swap;
+  font-weight: 200 800; src: url("fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Manrope"; font-style: normal; font-display: swap;
+  font-weight: 200 800; src: url("fonts/manrope-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-display: swap;
+  font-weight: 100 700; src: url("fonts/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-display: swap;
+  font-weight: 100 700; src: url("fonts/ibm-plex-sans-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
 /* ── Shared layout tokens ── */
 :root {
+  /* Lufox type stacks. Pico reads --pico-font-family-sans-serif for all
+     text; the emoji tail keeps the timezone select's emoji rendering. */
+  --lx-font-display: Manrope, "Helvetica Neue", Arial, sans-serif;
+  --lx-font-text: "IBM Plex Sans", system-ui, sans-serif;
+  --pico-font-family-sans-serif: var(--lx-font-text), var(--pico-font-family-emoji);
   /* Horizontal page-edge padding shared by the nav bar and the footer,
      so both full-width bars stay aligned. */
   --layout-pad-x: 1rem;
@@ -45,10 +70,6 @@ body.compact { --pico-spacing: .5rem; --pico-typography-spacing-vertical: .5rem;
   --z-toast: 50;
   --z-tooltip: 60;
 
-  /* Elevation shadows for floating surfaces. */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, .25);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, .25);
-
   /* Sort-indicator chevrons (SVG masks), defined once and reused by the
      prefixed and unprefixed mask-image alike. */
   --chevron-both: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 9l5-5 5 5'/%3E%3Cpath d='M7 15l5 5 5-5'/%3E%3C/svg%3E");
@@ -58,7 +79,7 @@ body.compact { --pico-spacing: .5rem; --pico-typography-spacing-vertical: .5rem;
   /* Primary-tinted surfaces, one scale: hover < chip < chip hover.
      Deletion chips reuse the same steps on the red channel. */
   --tint-hover: color-mix(in srgb, var(--pico-primary) 6%, transparent);
-  /* Row hover is a TRANSPARENT teal tint: it replaces the stripe's
+  /* Row hover is a TRANSPARENT brand-blue tint: it replaces the stripe's
      background-color on the hovered cells (strong enough to read on
      both striped and plain rows) and adapts to whatever surface the
      table sits on — an opaque page-background mix looked like a dark
@@ -70,83 +91,144 @@ body.compact { --pico-spacing: .5rem; --pico-typography-spacing-vertical: .5rem;
   --chip-del-bg: color-mix(in srgb, var(--pico-del-color) 12%, transparent);
   --chip-del-bg-hover: color-mix(in srgb, var(--pico-del-color) 28%, transparent);
 
-  /* Action-chip icon colors (soft teal chips): dark enough on the light
-     theme; the dark-theme blocks below swap in lighter shades. */
-  --action-fg: #1f6d76;
+  /* Action-chip icon colors (soft blue chips): ink on the light theme
+     (13:1 on the chip tint); the dark-theme blocks below swap in the
+     dark ink. */
+  --action-fg: var(--lx-ink);
   --action-del-fg: #b3424d;
 
-  /* Graphite dark palette — every hex exists exactly once here. The two
-     dark blocks below (explicit and auto+system-dark) must both exist
-     to mirror Pico's selector structure, but they only assign these
-     tokens, never repeat the values. */
-  --graphite-bg: #1a1b1c;
-  --graphite-card: #242526;
-  --graphite-recessed: #1f2021;
-  --graphite-border: #3a3c3e;
-  --graphite-border-muted: #303234;
-  --graphite-action-fg: #4fb6c0;
-  --graphite-action-del-fg: #e08790;
+  /* Lufox palette (Lufox Design System, last change 2026-11-16) — every
+     brand hex exists exactly once here. The light block and the two dark
+     blocks below (explicit and auto+system-dark, mirroring Pico's
+     selector structure) only assign these tokens, never repeat the
+     values. */
+  --lx-surface-100: #F5F3EE;
+  --lx-surface-000: #FFFFFF;
+  --lx-ink: #15171C;
+  --lx-ink-muted: #3D4048;
+  --lx-ink-subtle: #5F626A;
+  --lx-line: #15171C1F;
+  --lx-dark-surface-100: #15171C;
+  --lx-dark-surface-000: #1F2228;
+  --lx-dark-ink: #F5F3EE;
+  --lx-dark-ink-muted: #C5C7CC;
+  --lx-dark-ink-subtle: #9A9DA4;
+  --lx-dark-line: #F5F3EE29;
+  --lx-brand-blue: #2563EB;
+  --lx-brand-blue-light: #60A5FA;
+  --lx-dark-action-del-fg: #e08790;
 }
 
-/* Brand primary: teal #2f99a4 replaces Pico's blue in both themes. The
-   color is defined ONCE as --brand; every Pico token and derived shade
-   references it, so a rebrand is a two-line change.
+/* Brand primary: Lufox brand blue replaces Pico's blue in both themes.
+   Fills (buttons, badges) use --brand-fill with white text (5.2:1).
+   Text, links, underline and focus use --brand: brand blue on the light
+   theme, brand-blue-light on the dark one, where brand blue reaches only
+   3.5:1. Hover shades are mixed from the palette, not separate hexes.
    Selector note: Pico sets its theme tokens on :root:not([data-theme=dark])
    (light/auto) and [data-theme=dark]; a bare :root loses to the first on
    specificity. This pair matches or beats both in every theme mode
    (light, dark, auto) because styles.css loads after pico. */
 :root:not([data-theme="dark"]),
 :root[data-theme="dark"] {
-  --brand: #2f99a4;
-  --brand-hover: #27828c;
+  --brand: var(--lx-brand-blue);
+  --brand-hover: color-mix(in srgb, var(--brand) 85%, var(--lx-ink));
+  --brand-fill: var(--lx-brand-blue);
+  --brand-fill-hover: color-mix(in srgb, var(--brand-fill) 85%, var(--lx-ink));
   --pico-primary: var(--brand);
-  --pico-primary-background: var(--brand);
-  --pico-primary-border: var(--brand);
+  --pico-primary-background: var(--brand-fill);
+  --pico-primary-border: var(--brand-fill);
   --pico-primary-hover: var(--brand-hover);
-  --pico-primary-hover-background: var(--brand-hover);
-  --pico-primary-hover-border: var(--brand-hover);
+  --pico-primary-hover-background: var(--brand-fill-hover);
+  --pico-primary-hover-border: var(--brand-fill-hover);
   --pico-primary-underline: color-mix(in srgb, var(--brand) 50%, transparent);
   --pico-primary-focus: color-mix(in srgb, var(--brand) 35%, transparent);
   --pico-primary-inverse: #fff;
-  /* Pico's own stripe color is ~4% alpha — invisible on the graphite
+  /* Pico's own stripe color is ~4% alpha — invisible on the anthracite
      dark background. 6% of the contrast color reads in both themes and
      feeds Pico's odd-row rule and our history pair rule alike. */
   --pico-table-row-stripped-background-color: color-mix(in srgb, var(--pico-contrast) 6%, transparent);
+  /* The page surface, resolved here on :root. Pico redefines
+     --pico-background-color inside every button as the button fill, so a
+     descendant that wants the page colour reads this alias instead. */
+  --page-surface: var(--pico-background-color);
 }
 
-/* Dark background: neutral graphite (no color cast), chosen so the teal
-   primary is the only cool hue on screen and stands out. Teal on this
-   bg ≈ 5:1. Applied for explicit dark and auto+system-dark, mirroring
-   Pico's selector structure. */
+/* Light surfaces: Lufox beige page, white cards, ink text. The same
+   selector as above also matches auto mode on a dark system; the
+   prefers-color-scheme block below comes later and wins there. */
+:root:not([data-theme="dark"]) {
+  --pico-background-color: var(--lx-surface-100);
+  --pico-card-background-color: var(--lx-surface-000);
+  --pico-card-sectioning-background-color: var(--lx-surface-100);
+  --pico-color: var(--lx-ink);
+  --pico-contrast: var(--lx-ink);
+  --pico-muted-color: var(--lx-ink-subtle);
+  --pico-h1-color: var(--lx-ink);
+  --pico-h2-color: var(--lx-ink);
+  --pico-h3-color: var(--lx-ink);
+  --pico-h4-color: var(--lx-ink);
+  --pico-h5-color: var(--lx-ink);
+  --pico-h6-color: var(--lx-ink);
+  --pico-muted-border-color: var(--lx-line);
+  --pico-form-element-background-color: var(--lx-surface-000);
+  --pico-dropdown-background-color: var(--lx-surface-000);
+}
+
+/* Dark surfaces: Lufox anthracite page, lifted cards, dark ink. Text and
+   focus switch to brand-blue-light (7:1 on the page), fills stay brand
+   blue with white text. Applied for explicit dark and auto+system-dark,
+   mirroring Pico's selector structure. Table borders need no line here:
+   Pico derives --pico-table-border-color from --pico-muted-border-color. */
 :root[data-theme="dark"] {
-  --pico-background-color: var(--graphite-bg);
-  --pico-card-background-color: var(--graphite-card);
-  --pico-card-sectioning-background-color: var(--graphite-recessed);
-  --pico-border-color: var(--graphite-border);
-  --pico-muted-border-color: var(--graphite-border-muted);
+  --pico-background-color: var(--lx-dark-surface-100);
+  --pico-card-background-color: var(--lx-dark-surface-000);
+  --pico-card-sectioning-background-color: color-mix(in srgb, var(--lx-dark-surface-000) 50%, var(--lx-dark-surface-100));
+  --pico-color: var(--lx-dark-ink);
+  --pico-contrast: var(--lx-dark-ink);
+  --pico-muted-color: var(--lx-dark-ink-subtle);
+  --pico-h1-color: var(--lx-dark-ink);
+  --pico-h2-color: var(--lx-dark-ink);
+  --pico-h3-color: var(--lx-dark-ink);
+  --pico-h4-color: var(--lx-dark-ink);
+  --pico-h5-color: var(--lx-dark-ink);
+  --pico-h6-color: var(--lx-dark-ink);
+  --pico-border-color: var(--lx-dark-line);
+  --pico-muted-border-color: var(--lx-dark-line);
   /* Form elements and dropdowns follow the card/section shades — Pico's
-     own dark values kept the old blue cast. Aliased to Pico tokens (not
-     graphite ones) so the graphite mapping above stays the only place
-     that names the palette. Table borders need no line here: Pico
-     derives --pico-table-border-color from --pico-muted-border-color. */
+     own dark values carry a blue cast. */
   --pico-form-element-background-color: var(--pico-card-sectioning-background-color);
   --pico-form-element-border-color: var(--pico-border-color);
   --pico-dropdown-background-color: var(--pico-card-background-color);
-  --action-fg: var(--graphite-action-fg);
-  --action-del-fg: var(--graphite-action-del-fg);
+  --brand: var(--lx-brand-blue-light);
+  --brand-hover: color-mix(in srgb, var(--brand) 85%, var(--lx-dark-ink));
+  --brand-fill-hover: color-mix(in srgb, var(--brand-fill) 85%, var(--lx-dark-surface-100));
+  --action-fg: var(--lx-dark-ink);
+  --action-del-fg: var(--lx-dark-action-del-fg);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --pico-background-color: var(--graphite-bg);
-    --pico-card-background-color: var(--graphite-card);
-    --pico-card-sectioning-background-color: var(--graphite-recessed);
-    --pico-border-color: var(--graphite-border);
-    --pico-muted-border-color: var(--graphite-border-muted);
+    --pico-background-color: var(--lx-dark-surface-100);
+    --pico-card-background-color: var(--lx-dark-surface-000);
+    --pico-card-sectioning-background-color: color-mix(in srgb, var(--lx-dark-surface-000) 50%, var(--lx-dark-surface-100));
+    --pico-color: var(--lx-dark-ink);
+    --pico-contrast: var(--lx-dark-ink);
+    --pico-muted-color: var(--lx-dark-ink-subtle);
+    --pico-h1-color: var(--lx-dark-ink);
+    --pico-h2-color: var(--lx-dark-ink);
+    --pico-h3-color: var(--lx-dark-ink);
+    --pico-h4-color: var(--lx-dark-ink);
+    --pico-h5-color: var(--lx-dark-ink);
+    --pico-h6-color: var(--lx-dark-ink);
+    --pico-border-color: var(--lx-dark-line);
+    --pico-muted-border-color: var(--lx-dark-line);
     --pico-form-element-background-color: var(--pico-card-sectioning-background-color);
     --pico-form-element-border-color: var(--pico-border-color);
     --pico-dropdown-background-color: var(--pico-card-background-color);
-    --action-fg: var(--graphite-action-fg);
-    --action-del-fg: var(--graphite-action-del-fg);
+    --brand: var(--lx-brand-blue-light);
+    --brand-hover: color-mix(in srgb, var(--brand) 85%, var(--lx-dark-ink));
+    --brand-fill-hover: color-mix(in srgb, var(--brand-fill) 85%, var(--lx-dark-surface-100));
+    --action-fg: var(--lx-dark-ink);
+    --action-del-fg: var(--lx-dark-action-del-fg);
   }
 }
 
@@ -182,7 +264,7 @@ td.wrap { white-space: normal; word-break: break-all; }
 .job-name:focus-visible,
 .th-sort:focus-visible,
 #historyModal .close-btn:focus-visible,
-#history .toggle-output:focus-visible { outline: 2px solid var(--pico-primary); outline-offset: 2px; }
+#history .toggle-output:focus-visible { outline: 2px solid var(--pico-primary); outline-offset: 3px; }
 
 /* Tabs — live inside the nav bar, between brand and controls */
 .tabs { display: flex; gap: 0; align-self: stretch; align-items: stretch; }
@@ -193,12 +275,16 @@ td.wrap { white-space: normal; word-break: break-all; }
 .tabs button:hover { color: var(--pico-primary); }
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
-.tab-badge { background: var(--pico-primary); color: var(--pico-primary-inverse); border-radius: 999px;
+.tab-badge { background: var(--pico-primary-background); color: var(--pico-primary-inverse); border-radius: 999px;
   padding: 0 .45rem; margin-left: .3rem; vertical-align: middle; }
-.tab-badge.muted { background: var(--pico-muted-color); }
+/* Page-surface text on the muted fill: 5.5:1 light, 6.6:1 dark (white
+   on the dark theme's muted grey would reach only 2.7:1). The badge sits
+   inside a tab button, so it reads --page-surface: in a button
+   --pico-background-color is the button's primary fill. */
+.tab-badge.muted { background: var(--pico-muted-color); color: var(--page-surface); }
 
-/* Action buttons — soft chips: faint teal fill, teal SVG icon; delete is
-   red-tinted at rest. Icon colors come from --action-fg/--action-del-fg. */
+/* Action buttons — soft chips: faint brand-blue fill, ink SVG icon;
+   delete is red-tinted at rest. Icon colors come from --action-fg/--action-del-fg. */
 .actions { display: flex; gap: .25rem; }
 .actions button { margin: 0; border: none; box-shadow: none; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
@@ -232,7 +318,7 @@ td.wrap { white-space: normal; word-break: break-all; }
 /* Form */
 .form-card { max-width: 42rem; }
 .form-card h2 { display: flex; align-items: center; gap: var(--gap-sm); }
-.form-card .edit-badge { font-size: var(--fs-2xs); background: var(--pico-primary);
+.form-card .edit-badge { font-size: var(--fs-2xs); background: var(--pico-primary-background);
   color: var(--pico-primary-inverse); border-radius: var(--pico-border-radius); padding: .1rem .5rem; font-weight: 400; }
 .form-section { margin-bottom: .8rem; }
 .form-section-title { font-weight: 600; margin: 0 0 .4rem; padding-bottom: .2rem;
@@ -317,12 +403,12 @@ table#history.striped tbody tr:not(.output-row):hover td { background-color: var
   /* pre-line: multi-line tooltips (the Next stat card joins job names
      with \n) keep their line breaks instead of collapsing to one line. */
   white-space: pre-line;
-  box-shadow: var(--shadow-sm); transition: opacity .1s; }
+  transition: opacity .1s; }
 
 /* Notice toast (bottom-right, created by toast in app.js) */
 #notice { right: 1rem; bottom: 1rem; z-index: var(--z-toast); max-width: 26rem;
   padding: .6rem .9rem; border-left: 4px solid var(--pico-primary);
-  font-size: var(--fs-sm); box-shadow: var(--shadow-md);
+  font-size: var(--fs-sm);
   transform: translateY(.5rem); transition: opacity .2s, transform .2s; }
 #notice.visible { transform: none; }
 #notice.success { border-left-color: var(--pico-ins-color); }
@@ -441,10 +527,28 @@ th[data-sort].sort-desc::after { opacity: 1; background-color: var(--pico-primar
 /* Empty state */
 .empty { color: var(--pico-muted-color); font-style: italic; padding: .5rem 0; }
 
-/* Nav branding */
-.brand { display: flex; align-items: baseline; gap: .3rem; }
+/* Lufox display face for headings, the product name, tabs and stat values. */
+h1, h2, h3, h4, h5, h6,
+.brand strong,
+.tabs button,
+.stat-card .stat-value { font-family: var(--lx-font-display); }
+
+/* Nav branding. The Lufox logo files are shipped unmodified, one per
+   theme, at the 24px minimum height of the brand rules; the CSS shows
+   the one matching the active theme (a <picture> media query would only
+   follow the system setting, not the theme toggle). */
+.brand { display: flex; align-items: center; gap: .3rem; }
 .brand strong { font-size: 1.1rem; }
-.brand small { font-size: var(--fs-2xs); color: var(--pico-muted-color); }
+.brand small { display: inline-flex; align-items: center; gap: .3rem;
+  font-size: var(--fs-2xs); color: var(--pico-muted-color); }
+.brand-logo { display: block; height: 24px; width: auto; }
+.brand-logo.logo-dark { display: none; }
+:root[data-theme="dark"] .brand-logo.logo-light { display: none; }
+:root[data-theme="dark"] .brand-logo.logo-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .brand-logo.logo-light { display: none; }
+  :root:not([data-theme]) .brand-logo.logo-dark { display: block; }
+}
 
 /* Nav controls — comfortable (base) */
 .nav-controls { display: flex; align-items: center; gap: var(--gap-sm); }
@@ -455,12 +559,14 @@ th[data-sort].sort-desc::after { opacity: 1; background-color: var(--pico-primar
   min-width: 3.6rem; text-align: center; text-transform: uppercase; letter-spacing: .02em; }
 .nav-btn:hover { border-color: var(--pico-primary); color: var(--pico-primary); }
 
-/* Footer */
-.app-footer { margin: 0; padding: .6rem var(--layout-pad-x); border-top: var(--border-thin);
-  font-size: var(--fs-xs); color: var(--pico-muted-color); }
+/* Footer — on the Lufox dark surface in both themes (on the dark theme
+   it continues the page surface, separated by the thin line). */
+.app-footer { margin: 0; padding: .6rem var(--layout-pad-x); border-top: 1px solid var(--lx-dark-line);
+  font-size: var(--fs-xs); background: var(--lx-dark-surface-100); color: var(--lx-dark-ink-subtle); }
 .app-footer .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .3rem .8rem; }
-.app-footer a { color: var(--pico-muted-color); text-decoration: underline; text-underline-offset: 2px; }
-.app-footer a:hover { color: var(--pico-primary); }
+.app-footer a { color: var(--lx-dark-ink-subtle); text-decoration: underline; text-underline-offset: 2px; }
+.app-footer a:hover { color: var(--lx-brand-blue-light); }
+.app-footer a:focus-visible { outline: 2px solid var(--lx-brand-blue-light); outline-offset: 3px; }
 .app-footer .footer-links { display: flex; flex-wrap: wrap; gap: .2rem .6rem; }
 .app-footer .sep { opacity: .4; }
 
